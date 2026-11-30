@@ -265,14 +265,19 @@ Net gamma by strike, in the contract's points with the fund's strike beside each
 
 ### Net Drift
 
-The session's call and put gamma, run by run, against price, for the 0DTE book or the main book. It has two modes:
+The session's options trading against price, for the 0DTE book or the main book, in three panes on one 09:30&ndash;16:00 axis:
 
-| Mode | What it shows |
-|---|---|
-| **Volume** | The gamma that traded near price over the last five minutes: each contract's volume since the previous chain, weighted by its gamma. It shows a burst of call or put trading at a wall while price is still there. It says how much traded, not which side: the chain does not say whether a trade was bought or sold. |
-| **Open interest** | The positions already open, re-priced at each run's price and shown as the change since the session's first run. It shows where dealer hedging builds as price moves, and it moves with price alone. |
+1. **Price**, with the book's walls (ranked ▲▲▲ to ▲, as on the strike map) and the gamma flip. The pane is framed to the nearest wall on each side, so price reaching a wall is visible at a glance.
+2. **Calls and puts**, in one of two modes:
 
-Net Drift records the regular session from 09:30 and, like the chain, runs 15 minutes behind the market. Each session's readings are stored in the database.
+   | Mode | What it shows |
+   |---|---|
+   | **Volume** | Call and put gamma traded near price, as running totals since the open: each contract's volume since the previous chain, weighted by its gamma. The gap between the two lines shows which side has traded more today. |
+   | **Open interest** | The positions already open, re-priced at each run's price and shown as the change since the session's first run. It shows where dealer hedging builds as price moves, and it moves with price alone. |
+
+3. **Each chain's trading** as mirrored bars, calls up and puts down: a burst of trading at a wall stands out as a tall bar.
+
+Net Drift shows how much traded, not which side: the delayed chain does not say whether a trade was bought or sold. It covers the regular session and, like the chain, runs 15 minutes behind the market. Before the open it shows the last session recorded, and every session is stored in the database.
 
 ![GEX Net Drift: the session's call and put gamma against price](docs/media/gex-drift.png)
 
@@ -393,7 +398,7 @@ It is context only: it feeds neither the bias nor any score.
 
 ## Ask Gexy
 
-Ask Gexy is an AI analyst in a side panel, opened from the status bar. It runs on a configurable language model (Claude Haiku in this build), with free models as fallbacks. It answers from the desk itself:
+Ask Gexy is an AI analyst in a side panel, opened from the status bar beside any page. It runs on a configurable language model (Claude Haiku in this build), with free models as fallbacks. It answers from the desk itself:
 
 - **What it reads:** a digest of the page it is opened over, plus 13 tools: any scanner row or the whole list, bars, the wire, levels, index heavyweights, event risk, earnings, the calendar, the sessions, and around 40 named panels across the app, including source health. It can use up to six rounds of tools for one answer.
 - **Checked figures:** every number in an answer is matched against the data it was given. A figure that does not match is flagged as unverified under the answer.
