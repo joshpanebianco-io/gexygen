@@ -273,9 +273,9 @@ The session's options trading against price, for the 0DTE book or the main book,
    | Mode | What it shows |
    |---|---|
    | **Volume** | One line: call gamma traded minus put gamma traded since the open, each contract's volume since the previous chain weighted by its gamma. It stays flat while both sides trade evenly, climbs while calls trade heavier and falls while puts do, so a sharp turn as price reaches a wall is one side spiking there. The label at the end says which side is ahead and, while price is at a wall, which side has traded heavier since it got there (otherwise in the last 15 minutes). |
-   | **Open interest** | Calls and puts as two lines: the positions already open, re-priced at each run's price and shown as the change since the session's first run. It shows where dealer hedging builds as price moves, and it moves with price alone. |
+   | **Open Interest** | Calls and puts as two lines: the positions already open, re-priced at each run's price and shown as the change since the session's first run. It shows where dealer hedging builds as price moves, and it moves with price alone. |
 
-A **Session | Wall test** switch zooms both panels on the latest time price reached a wall (within 0.06% of it, about 16 NQ points). The line starts at zero when price got there, so the side that takes off is the side trading heavier at the wall, and the label says by how much and whether the wall broke or held. Arrows step back through the session's earlier tests.
+A **Session | Wall Test** switch zooms both panels on the latest time price reached a wall (within 0.06% of it, about 16 NQ points). The line starts at zero when price got there, so the side that takes off is the side trading heavier at the wall, and the label says by how much and whether the wall broke or held. Arrows step back through the session's earlier tests.
 
 Green and pink mark calls and puts, not bullish and bearish. Net Drift shows how much traded, not which side: the delayed chain does not say whether a trade was bought or sold. It covers the regular session and, like the chain, runs 15 minutes behind the market. Before the open it shows the last session recorded, and every session is stored in the database.
 
