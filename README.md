@@ -257,7 +257,7 @@ The result is in dollars of hedging per 1% move: the 100-share contract multipli
 
 A window of expiries is chosen with one click: **0DTE** (the front expiry), **1DTE** (the front two), **1W**, **2W** and **1M** (every expiry within 7, 14 and 35 days), or a **custom** set. Net Drift also offers the main book: the nearest two expiries plus the nearest monthly.
 
-### Strike map
+### Strike Map
 
 Net gamma by strike, in the contract's points with the fund's strike beside each. The scale is centred on zero: calls extend one way and puts the other. A rail tags the three heaviest walls on each side, the gamma flip, max pain and the expected-move band, each with its distance from price.
 
@@ -265,21 +265,23 @@ Net gamma by strike, in the contract's points with the fund's strike beside each
 
 ### Net Drift
 
-The session's options trading against price, for the 0DTE book or the main book, in three panes on one 09:30&ndash;16:00 axis:
+The session's options trading against price, for the 0DTE book or the main book, in two panels on one 09:30&ndash;16:00 axis:
 
-1. **Price**, with the book's walls (ranked ▲▲▲ to ▲, as on the strike map) and the gamma flip. The pane is framed to the nearest wall on each side, so price reaching a wall is visible at a glance.
-2. **Calls and puts**, in one of two modes:
+1. **Price**, with the call wall and put wall in play now: the wall of each kind nearest price, a new one taking over once it has held for ten minutes. Each wall is labelled with its distance from price, hovering shows where the walls stood at that moment, the gamma flip is a dashed line, and the book's strike profile sits at the right edge (calls to the right, puts to the left, the two walls drawn highlighted). A wall far outside the day's range is pinned to the panel's edge instead of squeezing the price line. Price comes from the same option chain as the walls, so the two line up exactly; it can differ from the live futures quote by a few points.
+2. **Net Drift**, in one of two modes:
 
    | Mode | What it shows |
    |---|---|
-   | **Volume** | Call and put gamma traded near price, as running totals since the open: each contract's volume since the previous chain, weighted by its gamma. The gap between the two lines shows which side has traded more today. |
-   | **Open interest** | The positions already open, re-priced at each run's price and shown as the change since the session's first run. It shows where dealer hedging builds as price moves, and it moves with price alone. |
+   | **Volume** | One line: call gamma traded minus put gamma traded since the open, each contract's volume since the previous chain weighted by its gamma. It stays flat while both sides trade evenly, climbs while calls trade heavier and falls while puts do, so a sharp turn as price reaches a wall is one side spiking there. The label at the end says which side is ahead and, while price is at a wall, which side has traded heavier since it got there (otherwise in the last 15 minutes). |
+   | **Open interest** | Calls and puts as two lines: the positions already open, re-priced at each run's price and shown as the change since the session's first run. It shows where dealer hedging builds as price moves, and it moves with price alone. |
 
-3. **Each chain's trading** as mirrored bars, calls up and puts down: a burst of trading at a wall stands out as a tall bar.
+A **Session | Wall test** switch zooms both panels on the latest time price reached a wall (within 0.06% of it, about 16 NQ points). The line starts at zero when price got there, so the side that takes off is the side trading heavier at the wall, and the label says by how much and whether the wall broke or held. Arrows step back through the session's earlier tests.
 
-Net Drift shows how much traded, not which side: the delayed chain does not say whether a trade was bought or sold. It covers the regular session and, like the chain, runs 15 minutes behind the market. Before the open it shows the last session recorded, and every session is stored in the database.
+Green and pink mark calls and puts, not bullish and bearish. Net Drift shows how much traded, not which side: the delayed chain does not say whether a trade was bought or sold. It covers the regular session and, like the chain, runs 15 minutes behind the market. Before the open it shows the last session recorded, and every session is stored in the database.
 
-![GEX Net Drift: the session's call and put gamma against price](docs/media/gex-drift.png)
+![GEX Net Drift, the session: price against the call and put walls, and calls less puts traded since the open](docs/media/gex-drift.png)
+
+![GEX Net Drift, a wall test: price holding the 27,169 call wall from 12:56 to 13:18 while calls traded $1.37B more than puts](docs/media/gex-drift-wall.png)
 
 Gamma also appears on the Futures desk: the Gamma card, the gamma levels panel, and the walls and flip as lines on the chart.
 
