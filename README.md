@@ -16,12 +16,16 @@
   <a href="#gex-dealer-gamma">GEX</a> ·
   <a href="#futures">Futures</a> ·
   <a href="#macro">Macro</a> ·
-  <a href="#dashboard-and-sectors">Dashboard</a> ·
+  <a href="#market-pulse">Market Pulse</a> ·
+  <a href="#sectors">Sectors</a> ·
+  <a href="#dashboard">Dashboard</a> ·
   <a href="#ask-gexy">Ask Gexy</a> ·
   <a href="#architecture">Architecture</a>
 </p>
 
 ![The Stock Scanner, ranking the US market's setups for the session](docs/media/scanner.png)
+
+<p align="center"><sub><i>Click to enlarge</i></sub></p>
 
 ## Overview
 
@@ -35,7 +39,7 @@ It is built around three tools, one for each horizon:
 | **[Investing](#investing)** | Months&nbsp;to&nbsp;years | Grades every US stock of $2bn and up against its industry, from the company's own filings, to research long-term positions |
 | **[GEX](#gex-dealer-gamma)** | Intraday&nbsp;to&nbsp;weekly | Maps where options dealers must hedge, in futures points, to show where the index, metal and energy futures are likely to stall or accelerate |
 
-Around them sit a desk for each futures contract, the economic calendar and a graded news wire, rates and Fed policy, sector rotation and an AI analyst that answers from the live data.
+Around them sit a desk for each futures contract, the economic calendar and a graded news wire, rates and Fed policy, [a cross-asset read of risk appetite](#market-pulse), sector rotation and an AI analyst that answers from the live data.
 
 **Principles**
 
@@ -100,6 +104,8 @@ Only liquid names qualify: a price of $10 or more, a daily range of at least 1.5
 
 ![A name's pop-out: the chart with the strategy's levels, the setup card and its news](docs/media/scanner-detail.png)
 
+<p align="center"><sub><i>Click to enlarge</i></sub></p>
+
 ---
 
 ## Investing
@@ -107,6 +113,8 @@ Only liquid names qualify: a price of $10 or more, a daily range of at least 1.5
 **Purpose: research long-term positions.** Investing grades every US stock of $2bn and up, about 1,900 names, once a day against its own industry, on the families a long-term investor weighs. Every grade opens onto the figures behind it, and the financial statements come from the company's own SEC filings.
 
 ![Investing: every US stock of $2bn and up, graded against its industry, with why it ranks and what could be wrong](docs/media/investing.png)
+
+<p align="center"><sub><i>Click to enlarge</i></sub></p>
 
 ### How a stock is graded
 
@@ -159,6 +167,25 @@ Market caps are checked against the share counts filed with the SEC, foreign fil
 
 ![A stock's page: NVIDIA's Overview, with its grades, why it ranks, key figures and Wall Street's view](docs/media/investing-detail.png)
 
+<p align="center"><sub><i>Click to enlarge</i></sub></p>
+
+The other six tabs, for the same stock:
+
+<table>
+  <tr>
+    <td align="center"><a href="docs/media/investing-grades.png"><img src="docs/media/investing-grades.png" width="100%" alt="The Grades tab: how NVIDIA's score adds up, each figure against its industry"></a><br><sub><b>Grades</b> · <i>click to enlarge</i></sub></td>
+    <td align="center"><a href="docs/media/investing-valuation.png"><img src="docs/media/investing-valuation.png" width="100%" alt="The Valuation tab: its value at its own usual multiples, the growth its price assumes, and its peers"></a><br><sub><b>Valuation</b> · <i>click to enlarge</i></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/media/investing-financials.png"><img src="docs/media/investing-financials.png" width="100%" alt="The Financials tab: ten years of results and the full statements from SEC filings"></a><br><sub><b>Financials</b> · <i>click to enlarge</i></sub></td>
+    <td align="center"><a href="docs/media/investing-earnings.png"><img src="docs/media/investing-earnings.png" width="100%" alt="The Earnings tab: the last four quarters against estimates, and where the estimates are heading"></a><br><sub><b>Earnings</b> · <i>click to enlarge</i></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/media/investing-ownership.png"><img src="docs/media/investing-ownership.png" width="100%" alt="The Ownership tab: insiders' trades, institutional holders and short interest"></a><br><sub><b>Ownership</b> · <i>click to enlarge</i></sub></td>
+    <td align="center"><a href="docs/media/investing-notes.png"><img src="docs/media/investing-notes.png" width="100%" alt="The Notes tab: a private investment thesis, and what has moved since it was written"></a><br><sub><b>Notes</b> · <i>click to enlarge</i></sub></td>
+  </tr>
+</table>
+
 ---
 
 ## GEX: dealer gamma
@@ -202,6 +229,8 @@ The book can be read for 0DTE, 1DTE, one week, two weeks, one month or a custom 
 
 ![The Strike Map for NQ: net gamma by strike in futures points, with the walls, the flip and the expected move](docs/media/gex-map.png)
 
+<p align="center"><sub><i>Click to enlarge</i></sub></p>
+
 ### Using it on futures
 
 - **The regime sets the playbook.** Above the flip, in positive gamma, moves tend to revert and stall at the walls. Below it, in negative gamma, breaks tend to follow through and ranges widen.
@@ -210,6 +239,8 @@ The book can be read for 0DTE, 1DTE, one week, two weeks, one month or a custom 
 - **Net Drift shows each test as it happens.** It records the session's options trading against price: calls less puts traded since the open, each contract weighted by its gamma. When price reaches a wall, it calls the test **Likely to hold** or **Likely to break** from the way price came in and the side trading heavier since it arrived. A Wall Test view zooms in on each test, and every session is stored.
 
 ![Net Drift: price against the call and put walls, and calls less puts traded since the open](docs/media/gex-drift.png)
+
+<p align="center"><sub><i>Click to enlarge</i></sub></p>
 
 ---
 
@@ -230,6 +261,8 @@ Below them: news that reaches the contract; the Asia, London, pre-market and New
 
 ![The NQ futures desk](docs/media/futures.png)
 
+<p align="center"><sub><i>Click to enlarge</i></sub></p>
+
 ---
 
 ## Macro
@@ -243,20 +276,71 @@ Below them: news that reaches the contract; the Asia, London, pre-market and New
 
 ![The Macro page: the news wire, the calendar, Rates & Fed Policy and the cross-asset board](docs/media/macro.png)
 
+<p align="center"><sub><i>Click to enlarge</i></sub></p>
+
 ---
 
-## Dashboard and Sectors
+## Market Pulse
 
-**The Dashboard** puts the session on one screen: the game plan (index funds, the VIX, the market bias, sectors in focus, the day's best setups, reports and releases), breadth across every US stock of $2bn and up, the futures across the Asia, London and New York sessions, the Scanner's top setups, only the news that can move markets, Market Pulse and sector rotation.
+**How the markets are moving together, read as one pattern.** Stocks, bonds, the dollar, gold, silver, oil and bitcoin each stand for a different part of the market, and they usually offset one another: when stocks fall, money tends to move into bonds and gold. Market Pulse reads the eight markets against each other and names the kind of day it is, including the days when that offset breaks. It is a card on the Dashboard and a view of the Macro page's cross-asset board.
+
+![Market Pulse on a day of forced selling: stocks, metals, oil and bitcoin sold while bonds were bid, with the scale at Fear −22](docs/media/market-pulse.png)
+
+<p align="center"><sub><i>Click to enlarge</i></sub></p>
+
+**How it is worked out**
+
+- **Each move against its own usual day.** A market's move is divided by its average daily move, up or down, over the last 20 sessions, so a 2% day in silver and a 0.3% day in the 10-year note are read on one scale. A market has moved once it covers half a usual day; one, two or three arrows mark half, one and a half and two and a half usual days.
+- **The pattern.** A fixed rule over stocks (the S&P 500 and Nasdaq 100 futures together), bonds (the 10-year Treasury note future, whose price rises as yields fall) and gold, with the dollar as a tiebreak. Stocks set the direction; bonds and gold say which kind of day it is:
+
+  | Stocks | Bonds, gold and the dollar | Pattern |
+  |---|---|---|
+  | Down | bonds and gold down | **Everything sold**: only cash is holding (unusual) |
+  | Down | bonds down | **Rates shock**: yields are driving |
+  | Down | gold down, bonds not | **Forced selling**: a haven sold to raise cash (unusual) |
+  | Down | bonds, gold or the dollar up | **Risk-off**: money leaving stocks for safety |
+  | Up | bonds and gold up | **Everything rally** (unusual) |
+  | Up | bonds up | **Rates relief**: falling yields are driving |
+  | Up | bonds, gold or the dollar down | **Risk-on**: money leaving safety for stocks |
+  | Either | none of them moved | **Stocks alone** |
+
+  Anything else is **Mixed**, or **Quiet** when nothing has moved half a usual day; together those are most days. On a one-day read the card also counts how often the pattern has appeared in recent sessions (8 of the last 51 in the picture), each past day read with the yardstick it had at the time.
+- **The fear-to-greed scale.** From −100 to +100, built from stocks (40%), the VIX turned over (25%, since a rising VIX is fear), high-yield credit (20%) and bitcoin (15%), each in its own usual days and capped at three. Fear starts at −20 and extreme fear at −60, and greed mirrors them. Gold, bonds and the dollar are left out on purpose: they decide the pattern, and a haven sold beside stocks would otherwise read as appetite for risk.
+- **A week to a year.** The chips give the same read over 1W, 1M, 3M, 6M and 1Y (5 to 252 sessions), each move against that market's usual move over a span of the same length, measured on the spans before it. Over the longer spans credit is read with its payouts, so a year of coupons does not read as selling.
+- **Context, never a vote.** Market Pulse feeds neither the market bias nor the Scanner's score. Each day's final read is kept on record, so what followed each pattern can be counted from this platform's own history rather than taken from the textbook.
+
+---
+
+## Sectors
+
+**Where money is moving across the market, and the stocks behind each move.** Sectors ranks the market's groups by their move over a day, a week or a month, against the S&P 500.
+
+| View | Ranks |
+|---|---|
+| **Sectors&nbsp;&amp;&nbsp;Themes** | The 11 sector funds and 25 theme funds, from semiconductors, software and cybersecurity to gold miners, uranium, regional banks and homebuilders |
+| **Industries** | About 90 industries (every group with five or more stocks of $2bn and up), each ranked by its median stock so one outsized move cannot carry it |
+
+- **Each card** shows the group's move, a bar for its distance from the S&P 500, and how many of its stocks of $2bn and up are rising and falling. A fund's price can hide its members (a flat fund may have most of its names up), so the count is read from the stocks themselves. Before the open the cards follow the pre-market.
+- **The leader** is drawn large, with how many of its stocks rose and which ones led.
+- **Breadth through the levels:** how many stocks of $2bn and up trade above their previous day's high, and how many below its low.
+- **The stocks inside.** Choosing a group lists every stock of $2bn and up in it, with its themes, relative volume, the day's and the week's move, gap, volume against an average day, its pre-market and previous-day ranges, the top headline and a sparkline. The Scanner's chips filter the list (Outside Day, Has News, Gaps, Inside Day, Day 2/3), and every column sorts both ways.
+- **Rotation in the bias.** In the session, offensive sectors (technology, consumer discretionary, communication services) outrunning defensive ones (staples, utilities, health care), beyond what the S&P 500's own move explains, counts toward a long lean on the index desks, and the reverse toward a short one.
+
+![Sectors: the sector and theme funds ranked against the S&P 500, each with its stocks counted up and down, and the stocks above the previous day's high or below its low](docs/media/sectors.png)
+
+<p align="center"><sub><i>Click to enlarge</i></sub></p>
+
+---
+
+## Dashboard
+
+**The Dashboard** puts the session on one screen: the game plan (index funds, the VIX, the market bias, sectors in focus, the day's best setups, reports and releases), breadth across every US stock of $2bn and up, the futures across the Asia, London and New York sessions, the Scanner's top setups, only the news that can move markets, [Market Pulse](#market-pulse) and sector rotation.
 
 - **Market bias.** Each desk carries a bias from &minus;100 to +100, built from families of evidence (intraday structure, rates and the dollar, credit, the day's data, participation and index levels), each weighted for the time of day. Missing data counts as no vote, and a Strong reading needs two families to agree. Dealer gamma, the VIX and moving averages are shown beside it but never vote.
-- **Market Pulse.** Stocks, bonds, the dollar, gold, oil and bitcoin read against each other, each move measured against its own usual day: a fear-to-greed scale and the pattern the markets make together (risk-on, risk-off, a rates shock, forced selling). Context only; it feeds no score.
 
 ![The Dashboard](docs/media/dashboard.png)
 
-**Sectors** ranks the 11 sector funds, 25 theme funds and 91 industries over a day, a week or a month, and lists every stock of $2bn and up inside the one chosen.
-
-![The Sectors page](docs/media/sectors.png)
+<p align="center"><sub><i>Click to enlarge</i></sub></p>
 
 ---
 
@@ -266,11 +350,13 @@ An AI analyst in a side panel beside every page. It answers from the app's live 
 
 ![Ask Gexy over Investing: the growth NVIDIA's price implies, with the case on both sides](docs/media/ask.png)
 
+<p align="center"><sub><i>Click to enlarge</i></sub></p>
+
 ---
 
 ## Interface
 
-Three layouts (Quiet, Luminous Glass and a sidebar) and 12 colour themes. A real-time price feed from the user's own Webull account, or the delayed public feeds alone. The header shows the trading session and the New York clock. The status bar shows each source's health, and a failed source takes down only the panels that depend on it.
+Two layouts (Quiet and Luminous Glass) and 12 colour themes. A real-time price feed from the user's own Webull account, or the delayed public feeds alone. The header shows the trading session and the New York clock. The status bar shows each source's health, and a failed source takes down only the panels that depend on it.
 
 ---
 
