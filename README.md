@@ -5,421 +5,272 @@
 <h1 align="center">GEXYGEN</h1>
 
 <p align="center">
-  <strong>A trading desk for the New York session.</strong><br>
-  It ranks the US stocks worth trading at each hour of the day, maps where options dealers hedge,<br>
-  and keeps the futures, the economic calendar and a graded news wire beside them.
+  <strong>A research and trading platform for US equities and index futures.</strong><br>
+  Day-trading setups ranked across the whole US market, long-term stock research built on company filings,<br>
+  and a map of where options dealers hedge, with the macro picture beside them.
 </p>
 
 <p align="center">
-  <a href="#the-stock-scanner">Stock scanner</a> ·
+  <a href="#stock-scanner">Scanner</a> ·
+  <a href="#investing">Investing</a> ·
   <a href="#gex-dealer-gamma">GEX</a> ·
   <a href="#futures">Futures</a> ·
-  <a href="#macro-and-news">Macro &amp; news</a> ·
-  <a href="#dashboard">Dashboard</a> ·
-  <a href="#sectors">Sectors</a> ·
+  <a href="#macro">Macro</a> ·
+  <a href="#dashboard-and-sectors">Dashboard</a> ·
   <a href="#ask-gexy">Ask Gexy</a> ·
   <a href="#architecture">Architecture</a>
 </p>
 
-![The stock scanner during the New York session](docs/media/stocks.png)
+![The Stock Scanner, ranking the US market's setups for the session](docs/media/scanner.png)
 
-## What GEXYGEN is
+## Overview
 
-GEXYGEN is a single-user application for day-trading US stocks, usually through options, and the index, metal and energy futures around them. It does not relay another service's signals. It collects raw data (quotes, intraday bars, option chains, filings, economic releases and news) and computes every level, signal, score, bias reading and gamma figure itself.
+GEXYGEN is a desktop application for researching and trading US stocks and the index, metal and energy futures around them. It collects raw data (quotes, intraday bars, option chains, company filings, economic releases and news) and computes every level, signal, score, grade and gamma figure itself. It does not relay another service's signals or ratings.
 
-It is organised around the questions a trader asks during the session:
+It is built around three tools, one for each horizon:
 
-| Question | Where GEXYGEN answers it |
-|---|---|
-| What should I trade right now? | **Stocks**: one scanner list, ranked differently for each part of the day |
-| Where is the index likely to accelerate, and where is it likely to stall? | **GEX**: dealer gamma by strike, in futures points |
-| Which way is the market leaning? | A bias reading on every desk, market breadth, sector rotation |
-| What could move it today? | **Macro**: the economic calendar, the Fed diary, earnings, expiries and a graded news wire |
+| Tool | Horizon | Purpose |
+|---|---|---|
+| **[Stock&nbsp;Scanner](#stock-scanner)** | Minutes&nbsp;to&nbsp;hours | Finds the US stocks with the highest-probability setups to day trade, ranked for each part of the session |
+| **[Investing](#investing)** | Months&nbsp;to&nbsp;years | Grades every US stock of $2bn and up against its industry, from the company's own filings, to research long-term positions |
+| **[GEX](#gex-dealer-gamma)** | Intraday&nbsp;to&nbsp;weekly | Maps where options dealers must hedge, in futures points, to show where the index, metal and energy futures are likely to stall or accelerate |
 
-### A trading day in GEXYGEN
+Around them sit a desk for each futures contract, the economic calendar and a graded news wire, rates and Fed policy, sector rotation and an AI analyst that answers from the live data.
 
-All times are New York (ET).
+**Principles**
 
-| Time | What changes |
-|---|---|
-| 04:00 | The pre-market opens. The scanner lists the names in play: gap, pre-market volume, reports and fresh news. Each stock's pre-market range starts to form. |
-| 09:30 | The open. The pre-market range locks, the list switches to setup scores, signals start printing and GEX starts recording the session's Net Drift. |
-| 09:35&ndash;15:45 | Once a minute the list rotates: a stronger setup off the list replaces its weakest pick. |
-| 16:00 | The close. The list turns to after-hours movers that have a report or a story behind them, and the day's largest moves. |
-| 20:00 | Overnight. The list holds the evening's movers and the reports due before the next open. The futures desk follows Asia and London. |
-
-### Pages
-
-| Page | Purpose |
-|---|---|
-| [Dashboard](#dashboard) | The session on one screen: the game plan, breadth, futures, the top setups, market-moving news, Market Pulse, sector rotation |
-| [Macro](#macro-and-news) | The news wire, the economic calendar, rates and the Fed path, index movers, earnings, a cross-asset board |
-| [Sectors](#sectors) | 11 sector and 25 theme funds, 91 industries, and every stock of $2bn and up inside a chosen group |
-| [GEX](#gex-dealer-gamma) | Dealer gamma for NQ, ES, gold, silver and crude: a strike map and the session's Net Drift |
-| [Stocks](#the-stock-scanner) | The scanner, and six live charts of its top names |
-| [Futures](#futures) | One desk per contract: price, bias, gamma, implied volatility, level state, the next release, session ranges, volume profile and a chart |
-| [Settings](#settings-and-interface) | Interface, price feed, signal alerts and colour presets |
+- **Primary sources first.** Company statements come from SEC filings, and economic figures from the agencies that publish them.
+- **Nothing is a black box.** Every score shows its parts, and every grade opens onto the figures behind it.
+- **Rules, not guesses.** Investing's explanations are written by fixed rules, not a language model, and every figure the AI analyst quotes is checked against the data.
+- **Measured.** Every trading signal is logged with its outcome, so the weights can be tested against the record.
 
 ---
 
-## The stock scanner
+## Stock Scanner
 
-The scanner is the core of GEXYGEN; the other pages exist to give its setups context. It runs a break-and-retest strategy, first written as a TradingView Pine script for one chart at a time, across the whole US market at once.
+**Purpose: find the US stocks with the highest-probability setups to day trade, every session.** The Scanner runs one rules-based strategy, a break and retest of the day's key levels, across the whole US market at once, and ranks the results so the strongest setups sit at the top.
 
 ### The strategy
 
-Every stock carries four reference levels:
+Every stock carries four reference levels: the previous session's high and low (**PDH / PDL**) and today's pre-market high and low (**PMH / PML**, fixed at the 09:30 ET open). A setup is a break of a level, and the entry is its retest. The side comes from the levels alone: through the highs is a long, through the lows a short. News, volume and relative strength change a setup's score, never its side.
 
-| Level | Definition |
+| Signal | Fires when |
 |---|---|
-| **PDH / PDL** | The previous regular session's high and low (09:30&ndash;16:00) |
-| **PMH / PML** | Today's pre-market high and low (04:00&ndash;09:30), fixed at the open |
+| **(L)**&nbsp;Level&nbsp;retest | Price returns to the broken level, within a quarter of the 14-period ATR, and holds |
+| **(E)**&nbsp;EMA&nbsp;trigger | After an extended run, price pulls back into the 8/9/10 EMA band and breaks the pullback candle |
+| **(V)**&nbsp;VWAP&nbsp;retest | After an extended run, price retests VWAP |
+| **◆**&nbsp;Breakout | The level itself breaks |
 
-A setup is a break of one of these levels, and the entry is the retest. The side comes from the levels alone: through the highs is a long, through the lows is a short. Relative strength, volume and news change a setup's score but never choose its side.
-
-| Signal | When it fires |
-|---|---|
-| **(L)** Level retest | Price returns to the level it broke, within a quarter of the 14-period ATR, and holds |
-| **(E)** EMA trigger | After an extended run (more than 2.5 ten-minute ATRs past the level): a pullback into the 8/9/10 EMA wave, then a break of that pullback candle |
-| **(V)** VWAP retest | After an extended run: a retest of VWAP |
-| **◆** Breakout | The break of the level itself |
-
-Signals are read on the 3, 5 and 10-minute charts. Each setup raises one alert, from whichever chart prints it first.
-
-### One list, ranked for the hour
-
-| Phase (ET) | The list holds | Ranked by |
-|---|---|---|
-| **Pre-market**, 04:00&ndash;09:30 | Up to 30 names in play into the open, each showing both triggers: the nearest level above and the nearest below | The in-play score |
-| **Session**, 09:30&ndash;16:00 | Up to 40 tracked names | The setup score |
-| **After hours**, 16:00&ndash;20:00 | Up to 30 of the session's and the evening's movers | The evening score |
-| **Overnight**, 20:00&ndash;04:00 and weekends | The evening's movers and the reports due before the next open | The evening score |
-
-On half days the session ends at 13:00 and after hours runs to 17:00.
+Signals are read on the 3, 5 and 10-minute charts, and each setup raises one alert.
 
 ### The setup score
 
-During the session each name is scored from 0 to 100: six parts, less penalties. The score is a heuristic rank, not a probability. Every signal is logged with its outcome, and once ten similar signals are on record the name's detail panel shows how they played out.
+In the session each name is scored from 0 to 100: six parts, less penalties.
 
-| Part | Points | How it is earned |
+| Part | Points | Earned by |
 |---|---:|---|
-| Entry | 25 | All or nothing: a live retest, pullback, extended or approaching setup on the right side of VWAP |
-| Structure | 20 | Through both levels on its side (20), through one (12), or approaching one (7) |
-| Catalyst | 20 | Major news such as a report, a beat, guidance, an FDA readout or a deal (20); an upgrade or downgrade (12); a price-target change (3) |
+| Entry | 25 | A live retest, pullback or approach, on the right side of VWAP |
+| Structure | 30 | Through both levels on its side, an *outside day* (30); through one (12); approaching one (7) |
+| Catalyst | 20 | A report, guidance, an FDA readout or a deal (20); an upgrade or downgrade (12); a price-target change (3) |
 | Market | 15 | The market's bias on the trade's side (11) and a sector tailwind (4) |
-| Relative strength | 10 | The move against SPY measured in daily ATRs, in full at one ATR ahead; at most 5 without a live entry |
-| Relative volume | 8 | Volume so far against the same time of day on prior sessions: 2&times; earns 8, 1.5&times; 6, 1.25&times; 3, 1&times; 2 |
+| Relative&nbsp;strength | 10 | The move against SPY, in daily ATRs |
+| Relative&nbsp;volume | 8 | Volume against the same time of day on prior sessions; 2&times; earns all 8 |
 
-Until a name has a relative-volume reading (before the open, and up to 09:45), the volume part is replaced by how in play it is: the gap measured in daily ATRs and pre-market volume against an average day.
+Penalties of 5 to 15 points apply for a failed break, the first 30 minutes and the last hour, a day's range already spent, a major release within 30 minutes, an offering or bankruptcy filing against a long, earnings after the close and poor option liquidity. In the session an outside day always ranks above a single-level break, and a name trading below its usual volume cannot enter the top ten.
 
-| Penalty | Points | Applies when |
-|---|---:|---|
-| Failed break | &minus;15 | The level broke and price fell back through it |
-| Clock | &minus;10 | The signal comes in the first 30 minutes or the last hour |
-| Range used | &minus;10 | The day's range has already reached 1.2 daily ATRs |
-| Event | &minus;10 | A major US release is due within 30 minutes |
-| Bankruptcy filing | &minus;10 | An 8-K bankruptcy filing, against a long |
-| Offering | &minus;6 | A share offering has been filed, against a long |
-| Earnings | &minus;5 | The company reports after today's close |
-| Option liquidity | &minus;5 | The at-the-money spread is graded poor |
+The score is a heuristic rank, not a probability: it orders setups by the conditions under which a break is more likely to follow through.
 
-A name trading below 1&times; relative volume cannot sit in the top ten, whatever its score.
+### One list, ranked for the hour
 
-### The in-play score (pre-market)
-
-Before the bell the list ranks how in play a name is going into the open. The score has a maximum of 32 and is shown as a share of 100. A name needs 4 to be listed.
-
-| Part | Points | How it is earned |
-|---|---:|---|
-| Gap | up to 12 | 8 at a gap of 0.75 daily ATR, up to 4 more by 3 ATR |
-| Pre-market volume | up to 12 | 8 at 4% of an average day's volume, up to 4 more by 40% |
-| Catalyst | 3 | A fresh major story (3) or a report (2). A story the language model read as routine earns nothing |
-| Day 2 / Day 3 | 3 | The day after a strong move (3), the third day or later (2) |
-| Through the range | 2 | Already beyond the previous day's range: both ways (2), one way (1) |
-
-After the close the list is ranked by an evening score: the larger of the after-hours or the day's move in ATRs, plus volume, a report, a major story and whether tomorrow is a Day 2. After-hours moves only count when a report or a story has come out since the close.
-
-### What stays off the list
-
-- **Illiquid names.** A stock needs a price of $10 or more, an average daily range (ATR) of at least 1.5% of its price, and $500m traded on an average day (or $50m already traded before the bell) to be considered.
-- **Barely traded before the bell.** A name with less than 0.25% of an average day's volume traded in the pre-market is left off.
-- **Buyout targets.** A stock pinned under a takeover bid (trading within 88&ndash;103% of the offer) is left off until a session moves it 0.6 ATR or more.
-- **Duplicate share classes.** One listing per company, such as GOOGL rather than both GOOG and GOOGL.
-
-A name kept off the list still opens from search, and its detail panel says why it was left off.
-
-### Live rotation
-
-From 09:35 until 15 minutes before the close, the scanner scores names outside the list once a minute. A candidate has to qualify on two rounds in a row: scoring 40 or more fills an empty slot, and on a full list it replaces the weakest pick if it leads by 10 points or more. At most two names change per round, and a name brought in stays at least ten minutes. SPY, QQQ, IWM, the MAG 7 and the user's favourites are never rotated out.
-
-### Reading the table
-
-The table has three column sets:
-
-| Set | Columns |
+| Phase (ET) | The list ranks |
 |---|---|
-| **Overview** | Ticker, most important story, score, relative strength, relative volume, change, gap, pre-market range, previous-day range, volume, sparkline from 04:00, setup with its entry and latest signal |
-| **Levels** | Entry, price, volume, change, gap, pre/post-market move, relative strength, relative volume, a progress bar toward each of PDH, PDL, PMH and PML, trend, distance from the 200 EMA, catalysts |
-| **Options** | IV30, RV20, IV/RV, IV rank, expected move, weekly expected move, skew, liquidity, flow, suggested contract, risk per contract |
+| **Pre-market**<br>04:00&ndash;09:30 | How in play each name is going into the open: its gap and pre-market volume against its usual day, fresh news, and Day 2 or Day 3 follow-through |
+| **Session**<br>09:30&ndash;16:00 | Setups, by the setup score. From 09:35 the list rotates each minute: a stronger setup off the list replaces its weakest pick |
+| **After&nbsp;hours,&nbsp;overnight**<br>16:00&ndash;04:00 | Movers with a report or a story behind them, and the reports due before the next open |
 
-Before the open the volume columns show the pre-market's volume against an average day, and the gap shows where the pre-market stands against the previous close.
+Only liquid names qualify: a price of $10 or more, a daily range of at least 1.5% of the price and $500m traded on an average day. Names barely traded before the bell, takeover targets pinned under a bid and duplicate share classes are left off.
 
-- **Filter chips:** Top 10, Long, Short, Has News, Gaps (2% or more), Outside Day, Inside Day, Day 2/3, Insiders (an insider purchase of $100k+, or a sale of $1M+ outside a pre-planned 10b5-1 plan, in the last 30 days).
-- **Quick lists:** MAG 7, Index (SPY, QQQ, IWM) and Favourites, each one click.
-- **Filters menu:** market cap, relative volume and sector.
-- **Stat row:** the current phase (it opens a guide to the day's phases), the market bias, bullish and bearish signal counts, the highest relative volume, the top mover and the next major release.
+### Working the list
 
-### The detail panel
+- **Filters:** Top 10, Long, Short, Has News, Gaps, Outside Day, Inside Day, Day 2/3 and Insiders, plus one-click MAG 7, index-fund and favourites lists.
+- **Column sets:** Overview; Levels, with progress toward each of PDH, PDL, PMH and PML; Options, with implied against realised volatility, IV rank, the expected move, skew, liquidity, put/call flow and a suggested 0.60-delta contract with its risk per contract.
+- **Pop-out:** a live chart with the strategy's levels, EMAs, VWAP bands, the expected move and every signal; the score with each part ticked or crossed; the top story; and key facts (next report, peers, short interest, insider trades).
+- **Charts:** the top six names on live charts, side by side.
+- **Alerts:** in-app, sound and desktop, filtered by signal type and minimum score.
 
-Clicking a row opens a panel beside the table.
+![A name's pop-out: the chart with the strategy's levels, the setup card and its news](docs/media/scanner-detail.png)
 
-- **Chart.** 1-minute to daily timeframes. It shows the 8, 20, 50 and 200 EMAs, VWAP from the open with 1&ndash;3&sigma; bands, PDH and PDL, PMH and PML, the expected move, volume, a shaded pre-market and every signal marker. The last candle updates from the live trade stream.
-- **Setup.** The score with every part ticked or crossed and its points; relative strength (over the day and the last hour), relative volume, change, gap and volume, and the sector against SPY. It also shows any warnings and the record of similar past signals.
-- **Top story.** The most important story of the last day, with key facts: earnings, peers, short interest, insider trades, filings, analyst actions and the last session.
-- **Headlines.** The name's recent news.
+---
 
-![A name's detail panel: the chart with the strategy's levels, and the setup card](docs/media/stocks-detail.png)
+## Investing
 
-### Charts
+**Purpose: research long-term positions.** Investing grades every US stock of $2bn and up, about 1,900 names, once a day against its own industry, on the families a long-term investor weighs. Every grade opens onto the figures behind it, and the financial statements come from the company's own SEC filings.
 
-The Charts view puts the list's top names on six live charts, three across and two down, under one shared toolbar. Each chart's header shows the name's rank, price, move, side, score and setup. Any slot can be swapped for another of the top ten, and clicking a chart opens its detail panel.
+![Investing: every US stock of $2bn and up, graded against its industry, with why it ranks and what could be wrong](docs/media/investing.png)
 
-![Six live charts of the scanner's top names](docs/media/charts.png)
+### How a stock is graded
 
-### The options read
+| Family | Weight | Measures |
+|---|---:|---|
+| Profitability | 30 | Return on invested capital and on equity; gross, operating and free-cash-flow margins |
+| Value | 25 | Free-cash-flow yield, P/E, EV/EBITDA, price/sales |
+| Growth | 20 | Revenue growth over one and five years; EPS growth; next year's estimated EPS |
+| Strength | 15 | Piotroski F-score, Altman Z-score, debt/equity, current ratio |
+| Momentum | 10 | The 12-month return excluding the last month; the 6-month return |
+| EPS revisions | 10 | How analysts' estimates are moving, once 60 days of estimates are on record |
 
-From each name's 15-minute-delayed option chain:
+- **Against its industry.** Each figure is a percentile within the stock's industry (its sector when the industry has fewer than ten names), so a refiner is judged against refiners, and banks, insurers and REITs on the measures that fit them.
+- **Graded, then scored.** Each family is ranked across all stocks and given a letter, from A+ (top 5%) to F (bottom 5%). The score is the weighted average, from 0 to 100.
+- **Shown, never scored:** the dividend's grade (yield, payout, five-year growth, streak), Wall Street's consensus and price target, and the next report.
 
-| Figure | Meaning |
+### Presets, reasons and warnings
+
+| Preset | Screens for |
 |---|---|
-| IV30 / RV20 | 30-day implied volatility against 20-session realised volatility. An IV/RV ratio under 0.90 reads as cheap, over 1.25 as rich |
-| IV rank | Where today's IV sits in the app's own daily IV record (shown after 20 recorded days) |
-| Expected move | The at-the-money straddle, for the front expiry and the weekly |
-| Skew | 25-delta put IV less 25-delta call IV, on the weekly |
-| Liquidity | The at-the-money spread: good under 3%, acceptable under 8% |
-| Flow | Put/call volume: 0.7 or less leans to calls, 1.3 or more to puts |
-| Contract | A 0.60-delta option, with a debit spread against the 0.30 delta, on the front expiry for the index funds and the weekly for single stocks |
-| Risk per contract | The stop distance &times; delta &times; 100 |
+| **Compounders** | Profitability in the top fifth, growth and strength in the top 40%, revenue up 8%+ a year over five years, not cyclical |
+| **Value** | Value in the top fifth, with profitability in the top 60% and strength in the top half |
+| **Growth** | Growth in the top fifth, with profitability in the top 60% |
+| **Dividend** | A yield of 2.5%+, a dividend graded B or better and strength in the top half |
+| **Momentum** | Momentum in the top 15% and a score of 55+ |
 
-### Alerts
+Alongside them: Top 25, MAG 7, a watchlist, size bands ($2bn, $10bn and $50bn and up) and a sector filter.
 
-Signals arrive on whichever page is open: an in-app notice, a sound and, if allowed, a desktop notification. (L), (E), (V) and breakouts alert by default; "near a level" is optional. Alerts can be limited to setups scoring 40+ or 60+. Clicking one opens the name.
+Each row says **why it ranks** (its two biggest strengths against its industry) and **what could be wrong**, read from the company's ten-year record and its filings:
+
+- **From the record:** `Cyclical`, `Peak earnings?` (a cyclical at the top of its cycle reads cheap, profitable and fast-growing at once), `One-off gain?`, `Dilution`, `Past cash burn`.
+- **From the SEC:** `Late filing` (NT 10-K/10-Q), `Restatement` (8-K item 4.02), `Auditor change` (8-K item 4.01).
+- **From the market:** a steep six-month fall, weak momentum, a stale analyst target.
+
+Warnings never move the score, but Compounders leaves cyclicals out.
+
+### A stock's page
+
+| Tab | Contents |
+|---|---|
+| **Overview** | A chart over up to ten years, intraday to monthly; the score and grades; why it ranks; key figures; Wall Street's view; the last and next report; returns against the S&P 500; the latest headlines and SEC filings |
+| **Grades** | How the score adds up, each figure against the industry and against the company's own five-year median |
+| **Valuation** | Its value at its own usual multiples; the growth its price implies (a ten-year reverse DCF at a 9% discount rate); forward P/E against the industry; PEG; peers side by side |
+| **Financials** | The full income statement, balance sheet and cash flow from SEC XBRL data, annual and quarterly, with dividends, buybacks and share count; CSV export |
+| **Earnings** | The last four quarters against estimates, and how the estimates have moved |
+| **Ownership** | Insiders' open-market trades (Form 4), institutional holders (13F) and short interest (FINRA) |
+| **Notes** | A private investment thesis for each stock, with what has moved since it was written |
+
+Market caps are checked against the share counts filed with the SEC, foreign filers are read in their own reporting currency, and institutional holdings are compared like for like through CUSIP changes and splits.
+
+![A stock's page: NVIDIA's Overview, with its grades, why it ranks, key figures and Wall Street's view](docs/media/investing-detail.png)
 
 ---
 
 ## GEX: dealer gamma
 
-### What GEX is
+**Purpose: show where the index, metal and energy futures are likely to stall, pin or accelerate, from the hedging that options dealers are forced to do.**
 
-An option's **gamma** is how fast its delta changes as the underlying moves. Market makers who sell options hedge their delta by trading the underlying, and because delta changes with price, they have to re-hedge as price moves. **Gamma exposure (GEX)** adds that need up across every open contract: the dollar amount dealers must buy or sell for each 1% move in the underlying.
+### What it is and why it works
 
-- **Positive gamma.** Dealers are long gamma, so their hedging runs against the move: they sell into rallies and buy into dips. Moves tend to be damped, and price tends to pin near large strikes.
-- **Negative gamma.** Dealers are short gamma, so their hedging runs with the move: they sell into declines and buy into rallies. Moves tend to extend, and volatility rises.
+Market makers who sell options hedge by trading the underlying, and they must re-hedge as its price moves. An option's **gamma** is how fast that hedge changes. **Gamma exposure (GEX)** adds it up across every open contract: the dollar amount dealers must buy or sell for each 1% move.
 
-The regime says how far a move is likely to run, not which way. Positive gamma is not bullish and negative gamma is not bearish, so gamma never votes in GEXYGEN's bias.
+That hedging is mechanical. It follows open interest and price, not opinion, so it can be estimated in advance, and near large strikes it is big enough to move the market:
+
+- **Positive gamma.** Dealers hedge against the move: they sell rallies and buy dips. Volatility is damped, ranges hold and price tends to pin near large strikes.
+- **Negative gamma.** Dealers hedge with the move: they sell declines and buy rallies. Moves extend and volatility rises.
+
+The regime says how far a move is likely to run, not which way. Positive gamma is not bullish and negative gamma is not bearish, so gamma never votes in any bias or score.
 
 ### How GEXYGEN computes it
 
-GEX is calculated by GEXYGEN's own gamma service, which recomputes every contract roughly every 30&ndash;40 seconds.
+GEXYGEN's own gamma service rebuilds the book about every 30&ndash;40 seconds.
 
-**1. The chain.** Each futures contract reads the options of the fund that tracks it.
+1. **The chain.** Each future reads the option chain of the fund that tracks it: NQ from QQQ, ES from SPY, gold from GLD, silver from SLV and crude from USO.
+2. **Gamma, re-priced.** Black&ndash;Scholes at the current price, with implied volatility solved from each option's mid price.
+3. **Exposure per strike.** For every strike within 5% of price:
 
-| Contract | Option chain |
+   ```
+   GEX(K) = Σ sign × Γ(S, K, σ, T) × OI × S²       sign = +1 for calls, −1 for puts
+   ```
+
+   This is the dollar amount hedged per 1% move, under the standard assumption that dealers are long the calls and short the puts their customers trade.
+4. **Futures points.** Strikes are converted at the ratio of the future's price to the fund's, so every level plots directly on the futures chart.
+
+| Level | Meaning |
 |---|---|
-| NQ (Nasdaq 100) | QQQ |
-| ES (S&P 500) | SPY |
-| GC (gold) | GLD |
-| SIL (silver) | SLV |
-| CL (WTI crude) | USO |
+| **Call&nbsp;and&nbsp;put&nbsp;walls** | The three strikes with the most positive net gamma (calls) and the three with the most negative (puts): where hedging is heaviest |
+| **Gamma&nbsp;flip** | Where net gamma changes sign: the line between damped and amplified trading |
+| **Expected&nbsp;move** | One standard deviation to the chosen expiry, from at-the-money implied volatility |
+| **Max&nbsp;pain** | The price at which option holders' total payout is smallest: a reference, not a force |
 
-**2. Gamma, re-priced.** Gamma is recomputed with Black&ndash;Scholes at the current price. Implied volatility is solved from each option's mid price (or the published IV where the spread is too wide to trust), with a 4% rate and the fund's dividend yield.
+The book can be read for 0DTE, 1DTE, one week, two weeks, one month or a custom set of expiries.
 
-**3. Exposure per strike.** For every strike within 5% of price:
+![The Strike Map for NQ: net gamma by strike in futures points, with the walls, the flip and the expected move](docs/media/gex-map.png)
 
-```
-GEX(K) = Σ sign × Γ(S, K, σ, T) × OI × S²       sign = +1 for calls, −1 for puts
-```
+### Using it on futures
 
-The result is in dollars of hedging per 1% move: the 100-share contract multiplier and the 1% move cancel out. The sign follows the standard dealer assumption, that dealers are long the calls and short the puts their customers trade. This is a model of dealer positioning, not observed positioning.
+- **The regime sets the playbook.** Above the flip, in positive gamma, moves tend to revert and stall at the walls. Below it, in negative gamma, breaks tend to follow through and ranges widen.
+- **Walls are reaction zones.** A call wall overhead tends to cap a rally and a put wall to cushion a fall. A break through one can run once hedging turns with the move.
+- **The expected move frames the day:** a realistic range for targets and stops.
+- **Net Drift shows each test as it happens.** It records the session's options trading against price: calls less puts traded since the open, each contract weighted by its gamma. When price reaches a wall, it calls the test **Likely to hold** or **Likely to break** from the way price came in and the side trading heavier since it arrived. A Wall Test view zooms in on each test, and every session is stored.
 
-**4. Futures points.** Fund strikes are converted into futures points with the ratio of the future's price to the fund's. When the fund is not trading (outside 09:30&ndash;16:00), the ratio is held at the median of recent synchronised samples and reset at each contract roll.
-
-### The levels
-
-| Level | How it is found |
-|---|---|
-| **Call walls** | The three strikes with the largest positive net gamma |
-| **Put walls** | The three strikes with the most negative net gamma |
-| **Gamma flip** | Net gamma is re-priced across &plusmn;7% of price in 0.25% steps; the flip is the zero crossing nearest price, where dealer hedging changes sign |
-| **Max pain** | On the nearest expiry, the price at which option holders' total payout is smallest: a watched reference, not a force |
-| **Expected move** | Price &times; at-the-money IV &times; &radic;T: one standard deviation to the window's last expiry |
-| **Net gamma** | The sum across the window. Above zero, hedging dampens moves; below zero, it amplifies them |
-
-A window of expiries is chosen with one click: **0DTE** (the front expiry), **1DTE** (the front two), **1W**, **2W** and **1M** (every expiry within 7, 14 and 35 days), or a **custom** set. Net Drift also offers the main book: the nearest two expiries plus the nearest monthly.
-
-### Strike Map
-
-Net gamma by strike, in the contract's points with the fund's strike beside each. The scale is centred on zero: calls extend one way and puts the other. A rail tags the three heaviest walls on each side, the gamma flip, max pain and the expected-move band, each with its distance from price.
-
-![The GEX strike map for NQ](docs/media/gex-map.png)
-
-### Net Drift
-
-The session's options trading against price, for the 0DTE book or the main book, in two panels on one 09:30&ndash;16:00 axis:
-
-1. **Price**, with the call wall and put wall in play now: the wall of each kind nearest price, a new one taking over once it has held for ten minutes. Each wall is labelled with its distance from price, hovering shows where the walls stood at that moment, the gamma flip is a dashed line, and the book's strike profile sits at the right edge (calls to the right, puts to the left, the two walls drawn highlighted). A wall far outside the day's range is pinned to the panel's edge instead of squeezing the price line. Price comes from the same option chain as the walls, so the two line up exactly; it can differ from the live futures quote by a few points.
-2. **Net Drift**, in one of two modes:
-
-   | Mode | What it shows |
-   |---|---|
-   | **Volume** | One line: call gamma traded minus put gamma traded since the open, each contract's volume since the previous chain weighted by its gamma. It stays flat while both sides trade evenly, climbs while calls trade heavier and falls while puts do, so a sharp turn as price reaches a wall is one side spiking there. The label at the end says which side is ahead and, while price is at a wall, which side has traded heavier since it got there (otherwise in the last 15 minutes). |
-   | **Open Interest** | Calls and puts as two lines: the positions already open, re-priced at each run's price and shown as the change since the session's first run. It shows where dealer hedging builds as price moves, and it moves with price alone. |
-
-A **Session | Wall Test** switch zooms both panels on the latest time price reached a wall (within 0.06% of it, about 16 NQ points). The line starts at zero when price got there, so the side that takes off is the side trading heavier at the wall, and the label says by how much and whether the wall broke or held. Arrows step back through the session's earlier tests.
-
-Green and pink mark calls and puts, not bullish and bearish. Net Drift shows how much traded, not which side: the delayed chain does not say whether a trade was bought or sold. It covers the regular session and, like the chain, runs 15 minutes behind the market. Before the open it shows the last session recorded, and every session is stored in the database.
-
-![GEX Net Drift, the session: price against the call and put walls, and calls less puts traded since the open](docs/media/gex-drift.png)
-
-![GEX Net Drift, a wall test: price holding the 27,169 call wall from 12:56 to 13:18 while calls traded $1.37B more than puts](docs/media/gex-drift-wall.png)
-
-Gamma also appears on the Futures desk: the Gamma card, the gamma levels panel, and the walls and flip as lines on the chart.
+![Net Drift: price against the call and put walls, and calls less puts traded since the open](docs/media/gex-drift.png)
 
 ---
 
 ## Futures
 
-The Futures page has one desk for each contract: **NQ**, **ES**, gold (**GC**), silver (**SIL**) and WTI crude (**CL**). Each desk has six cards across the top:
+One desk for each contract: **NQ**, **ES**, gold (**GC**), silver (**SIL**) and WTI crude (**CL**).
 
-| Card | What it shows |
+| Card | Shows |
 |---|---|
 | **Price** | Last price and change |
-| **Bias** | Side, score and grade on the bias scale; it opens the weighted board of factors behind it |
-| **Gamma** | Positive or negative gamma, net gamma per 1% move and the distance to the flip |
-| **Implied vol** | At-the-money IV from the tracking fund's chain and the one-standard-deviation day in points, coloured by where its volatility index (VXN, VIX, GVZ, VXSLV, OVX) ranks over five years |
-| **Levels** | Outside day, through PDH or PDL, inside day, back inside |
-| **Next release** | The next economic release that moves this contract, or one specific to its commodity |
+| **Bias** | Side, score and grade, opening onto the weighted factors behind it |
+| **Gamma** | The regime, net gamma per 1% move and the distance to the flip |
+| **Implied vol** | At-the-money IV and the one-standard-deviation day in points, ranked against its volatility index over five years |
+| **Levels** | Outside day, through PDH or PDL, inside day or back inside |
+| **Next release** | The next economic release that moves this contract |
 
-Below them:
-- **News** that reaches this contract, high and medium impact.
-- **Session ranges**: Asia (20:00&ndash;00:00), London (02:00&ndash;05:00), the pre-market (04:00&ndash;09:30) and New York (09:30&ndash;16:00), on one price axis.
-- **Volume profile**: the developing session, the prior session and overnight, each with its value-area low, point of control and value-area high (70% value area).
-- **Gamma levels**: the three call walls, three put walls and the flip, from the gamma service.
-- **Chart**: PDH/PDL and PMH/PML, VWAP anchored at the 18:00 reopen, London, the New York open or the week, with &sigma; bands, the gamma walls and flip, the expected-move band, and a marker at each 18:00 reopen.
+Below them: news that reaches the contract; the Asia, London, pre-market and New York session ranges; volume profiles with the value area and point of control; the gamma levels; and a chart with the session levels, anchored VWAPs, the walls, the flip and the expected move.
 
 ![The NQ futures desk](docs/media/futures.png)
 
 ---
 
-## Macro and news
+## Macro
 
-Macro holds the news and the calendar in three columns, with a ticker of high-impact headlines running above them.
+- **News wire.** About 45 publisher feeds, deduplicated and graded by impact: High (a released number or a decided event), Medium (officials, policy, deals, supply) and Low.
+- **Economic calendar.** Releases by tier and region, with the Fed's speakers and decisions, Treasury auctions, market holidays and options expiries. US releases carry the agency's own published figure.
+- **Rates & Fed Policy.** Live Treasury yields with their one-day, one-week and one-month moves; the target range; the next FOMC decision, with its blackout period and whether new projections are due; the Fed path priced from fed funds futures; year-end pricing against the Fed's own dot plot; the 2s10s curve and the real 10-year yield.
+- **Index movers.** The stocks driving the Nasdaq 100 and the S&P 500, by contribution.
+- **Earnings.** Reports from companies of $50bn and up, bellwethers and names on the Scanner.
+- **Cross-asset board.** Volatility, rates, global indices, currencies, commodities and risk appetite.
 
-**The wire.** About 45 publisher feeds, deduplicated and classified by desk (Markets, Companies, Macro, Policy, Geopolitics, Energy) and by impact:
-
-| Impact | Means |
-|---|---|
-| **High** | A released number or a decided event: a data print, a rate decision, a strait closed, an exchange of strikes between powers |
-| **Medium** | Officials speaking, policy, deals, supply |
-| **Low** | Everything else |
-
-The impact tiers combine as filters; the wire opens on High and Medium.
-
-**The calendar.** Economic releases by tier (High, Medium, Low) and region (US, EU, UK, APAC, other), merged with the Fed's speakers and decisions, Treasury auctions, market holidays and options expiries. US releases carry the agency's own published figure.
-
-**Rates & policy.** The Fed path priced from fed funds futures, Treasury yields, the 2s10s curve and the real 10-year yield.
-
-**Index movers.** The stocks driving the Nasdaq 100 or the S&P 500, ranked by contribution (index weight &times; return), as a map or a list.
-
-**Earnings.** Reports from companies of $50bn and up, bellwethers, and names on the scanner.
-
-**Macro board.** Volatility, rates, global indices, FX, energy, metals and agriculturals, and risk appetite, or [Market Pulse](#market-pulse) in the same space.
-
-![The Macro page: wire, calendar and macro board](docs/media/macro.png)
+![The Macro page: the news wire, the calendar, Rates & Fed Policy and the cross-asset board](docs/media/macro.png)
 
 ---
 
-## Dashboard
+## Dashboard and Sectors
 
-The Dashboard puts the session on one screen.
+**The Dashboard** puts the session on one screen: the game plan (index funds, the VIX, the market bias, sectors in focus, the day's best setups, reports and releases), breadth across every US stock of $2bn and up, the futures across the Asia, London and New York sessions, the Scanner's top setups, only the news that can move markets, Market Pulse and sector rotation.
 
-| Card | What it shows |
-|---|---|
-| **Today's RTH Game Plan** | SPY, QQQ, IWM and the VIX; the market bias; the sectors and themes in focus; the day's best setups (Day 2/3 names, breaks over the previous day's high, breaks under its low); the day's reports, next release and options expiry. It is live from 04:00 ET to the close |
-| **Breadth** | Advancing against declining stocks, by size of move, across every US stock of $2bn and up |
-| **Futures** | NQ, ES, gold, silver and crude with price, change and bias, a two-line brief, and their track across the Asia, London, pre-market and New York sessions |
-| **Top Setups** | The scanner's top ten: side, level state, setup, most important story, chart and score |
-| **High Impact News** | Today's scheduled events, and only the headlines that can move markets (see below). It switches to stock news |
-| **Market Pulse** | The cross-asset read, from one day to one year |
-| **Sector Rotation** | The 11 sector funds: the day's move and the stocks leading each one |
-
-**High Impact News** keeps two lists:
-- **Today**: US releases that matter against their expectations, the Fed's speakers and decisions, reports from the largest companies (beat, missed or met), the day's expiries and major foreign releases.
-- **Headlines**: wire stories from the last 12 hours that reach a market-moving topic: the Fed, the ECB, BoJ, BoE or PBoC, US data, trade, oil, the financial system, shipping chokepoints, or war between powers. Each topic shows only one headline.
+- **Market bias.** Each desk carries a bias from &minus;100 to +100, built from families of evidence (intraday structure, rates and the dollar, credit, the day's data, participation and index levels), each weighted for the time of day. Missing data counts as no vote, and a Strong reading needs two families to agree. Dealer gamma, the VIX and moving averages are shown beside it but never vote.
+- **Market Pulse.** Stocks, bonds, the dollar, gold, oil and bitcoin read against each other, each move measured against its own usual day: a fear-to-greed scale and the pattern the markets make together (risk-on, risk-off, a rates shock, forced selling). Context only; it feeds no score.
 
 ![The Dashboard](docs/media/dashboard.png)
 
----
-
-## Sectors
-
-Sectors ranks the 11 sector funds and 25 theme funds (or 91 industries) by their move over the day, the week or the month. Each card has a bar showing its distance from SPY. Before the open the cards show the funds' pre-market moves.
-
-Choosing a sector or theme lists every stock of $2bn and up inside it. Each stock shows its themes, relative volume, change, gap, weekly move, volume against an average day, pre-market and previous-day ranges, top headline and a sparkline. The list has the same chips as the scanner (Outside Day, Has News, Gaps, Inside Day, Day 2/3) and a count of names advancing above their previous-day high or declining below its low.
+**Sectors** ranks the 11 sector funds, 25 theme funds and 91 industries over a day, a week or a month, and lists every stock of $2bn and up inside the one chosen.
 
 ![The Sectors page](docs/media/sectors.png)
 
 ---
 
-## The bias and Market Pulse
-
-### The bias
-
-Every desk (the stock market and each futures contract) has a bias from &minus;100 to +100. It is built from families of evidence: intraday structure, rates and the dollar, credit risk appetite, the day's economic releases, participation (sectors, leaders and rotation) and the index levels. Each desk weighs its families by the session it is in, and the score is taken over the full weight, so missing data counts as no vote rather than being reweighted away.
-
-| Grade | Score | Also requires |
-|---|---|---|
-| Strong | 50+ | At least 60% of the weight reporting, and two families agreeing |
-| Moderate | 30+ | |
-| Weak | 10+ | |
-| Neutral | under 10 | |
-
-Dealer gamma, the VIX, moving averages and event risk are shown beside the bias but never vote in it.
-
-### Market Pulse
-
-Market Pulse reads stocks, bonds, the dollar, gold, silver, oil and bitcoin against each other. Each market's move is measured against its own usual day, so a 1% move in bonds and a 1% move in bitcoin are not treated as equal.
-
-- **A fear-to-greed scale** of risk appetite, weighted stocks 40, the VIX 25, credit 20 and bitcoin 15.
-- **The pattern** the markets make together: risk-on, risk-off, a rates shock, rates relief, forced selling, an everything rally, everything sold, stocks alone, mixed or quiet.
-- **Six spans**, from one day to one year, so the day can be read against the month and the year.
-
-It is context only: it feeds neither the bias nor any score.
-
----
-
 ## Ask Gexy
 
-Ask Gexy is an AI analyst in a side panel, opened from the status bar beside any page. It runs on a configurable language model (Claude Haiku in this build), with free models as fallbacks. It answers from the desk itself:
+An AI analyst in a side panel beside every page. It answers from the app's live data rather than from memory: a digest of the page in view, plus 14 tools over the Scanner, Investing, bars, levels, the wire, the calendar, earnings and about 40 named panels. Every figure in an answer is checked against the data it was given, and any that does not match is flagged. It runs on Claude Haiku, with NVIDIA's Nemotron as an alternative, and suggests questions for each page.
 
-- **What it reads:** a digest of the page it is opened over, plus 13 tools: any scanner row or the whole list, bars, the wire, levels, index heavyweights, event risk, earnings, the calendar, the sessions, and around 40 named panels across the app, including source health. It can use up to six rounds of tools for one answer.
-- **Checked figures:** every number in an answer is matched against the data it was given. A figure that does not match is flagged as unverified under the answer.
-- **Suggested questions** for each page.
-
-![Ask Gexy answering beside the scanner](docs/media/ask.png)
+![Ask Gexy over Investing: the growth NVIDIA's price implies, with the case on both sides](docs/media/ask.png)
 
 ---
 
-## Settings and interface
+## Interface
 
-- **Three interfaces:** Quiet, Luminous Glass and a sidebar layout. The top bar can show page names or icons.
-- **12 colour themes.**
-- **Price feed:** a real-time feed from the user's own Webull account, or the free delayed feeds alone, with a line showing the feed's health.
-- **Alerts:** on or off, desktop notifications, sound, which signal types alert, a minimum score and a test alert.
-
-**Header.** The current session (Asia, London, the pre-market, New York morning, midday and afternoon, after the close, the Globex halt, weekends and holidays), a countdown to the open or the close, and the New York clock.
-
-**Status bar.** How many data sources are live, each with its state and age, the news feeds, and a clock check that flags any card showing the wrong moment. A failed source takes down only the panels that depend on it.
+Three layouts (Quiet, Luminous Glass and a sidebar) and 12 colour themes. A real-time price feed from the user's own Webull account, or the delayed public feeds alone. The header shows the trading session and the New York clock. The status bar shows each source's health, and a failed source takes down only the panels that depend on it.
 
 ---
 
@@ -427,20 +278,20 @@ Ask Gexy is an AI analyst in a side panel, opened from the status bar beside any
 
 ```mermaid
 flowchart LR
-    subgraph Data
-        M["Market data<br/>quotes · bars · trades · screener"]
+    subgraph Sources
         O["Option chains"]
-        G["Agencies<br/>BLS · BEA · Census · EIA<br/>Treasury · Fed · SEC"]
+        M["Market data<br/>quotes · bars · trades · screener"]
+        G["Official sources<br/>SEC · FINRA · Treasury · Fed<br/>BLS · BEA · Census · EIA"]
         N["News<br/>~45 publisher feeds"]
     end
+    O --> Y["Gamma service<br/>chains → gamma → levels"]
+    Y --> D[("Postgres<br/>session record")]
+    O --> C
+    Y --> C
     M --> C
     G --> C
     N --> C
-    O --> C
-    O --> Y["Gamma service<br/>chains → gamma → levels"]
-    Y --> C
-    Y --> D[("Postgres<br/>session snapshots")]
-    C["Collector and engine<br/>levels · signals · scores · bias"] --> W["Web app"]
+    C["Collector and engine<br/>levels · signals · scores · grades · bias"] --> W["Web app"]
     C --> L["Language model"]
     W --> L
 ```
@@ -448,37 +299,38 @@ flowchart LR
 | Component | Role | Built with |
 |---|---|---|
 | **Web app** | The pages, charts and alerts; polls the engine, faster during the session | Next.js 15, React 19, TypeScript (strict), Tailwind CSS 4, Lightweight Charts 5 |
-| **Collector and engine** | Polls each source on its own schedule into one in-memory snapshot, so no page waits on a fetch. Computes levels, signals, scores, bias and breadth, and logs every signal with its outcome | Python 3.11, FastAPI |
-| **Gamma service** | Reads the option chains, re-prices gamma, builds the strike book and its levels about every 30&ndash;40 seconds, and records the session | Python 3.11, FastAPI, Postgres (Supabase) |
-| **Language model** | Ask Gexy, and reading major stories for their size and direction | OpenRouter |
+| **Collector&nbsp;and&nbsp;engine** | Polls each source on its own schedule into one in-memory snapshot, so no page waits on a fetch; computes levels, signals, scores, grades and bias, and logs every signal with its outcome | Python 3.11, FastAPI |
+| **Gamma&nbsp;service** | Reads the option chains, re-prices gamma, builds the strike book and its levels, and records each session | Python 3.11, FastAPI, Postgres (Supabase) |
+| **Language&nbsp;model** | Ask Gexy, and reading major stories for their size and direction | OpenRouter |
 
 ### Data
 
 | Data | Source | Timeliness |
 |---|---|---|
-| US stock quotes, bars and trades | Market data feeds, plus an optional real-time Webull account feed | Streaming to 15 minutes delayed |
-| Market-wide stock screen | Screener data for every US stock of $300m and up | 15 minutes delayed |
+| US stock quotes, bars and trades | Market data feeds, plus an optional real-time Webull account feed | Real time to 15 minutes delayed |
+| Market-wide screen, fundamentals and estimates | Screener data for every US stock of $300m and up | 15 minutes delayed; fundamentals daily |
+| Financial statements | SEC EDGAR (XBRL) | As filed |
+| Insider trades, institutional holdings, filings | SEC EDGAR (Form 4, 13F, 8-K, NT filings) | As filed |
+| Short interest | FINRA | Twice a month |
 | Option chains | Listed option chains | 15 minutes delayed |
 | Futures | Futures quotes and bars | About 10 minutes delayed |
 | Economic releases | Bureau of Labor Statistics, Census Bureau, Bureau of Economic Analysis, Energy Information Administration | As published |
-| Rates and policy | U.S. Treasury, Federal Reserve, TreasuryDirect | As published |
-| Filings and insider trades | SEC EDGAR | As filed |
+| Rates and policy | U.S. Treasury, Federal Reserve, Federal Reserve Bank of New York | As published, with live yields in the session |
 | News | About 45 publisher feeds | As published |
 | Index weights and fund members | The fund issuers' published holdings | Daily |
 
 ### Quality
 
-2,755 Python tests and 246 TypeScript tests, with strict TypeScript, ESLint, Ruff and mypy. Many of the tests are pinned to real cases the app once got wrong: a session boundary, a market holiday, a feed's quirk, a stock split.
+2,958 Python tests and 323 TypeScript tests, with strict TypeScript, ESLint and Ruff. Many are pinned to real cases the app once got wrong: a session boundary, a market holiday, a feed's quirk, a stock split. Long and short rules are tested as mirror images of each other, and a clock check flags any card showing the wrong moment.
 
 ---
 
 ## Limitations
 
 - **Not financial advice.** GEXYGEN is a research tool. Nothing it shows is a recommendation to buy or sell.
-- **Delayed where the data is free.** Option chains and the market-wide screen run 15 minutes behind and futures about 10. Tracked stocks trade live through the stream or a Webull account.
-- **GEX is a model.** It assumes dealers are long calls and short puts. Real positioning is not public, so the levels are estimates of where hedging sits.
-- **Scores and bias are judgement.** The weights are set by hand and logged against outcomes so they can be tested.
-- **Volume profiles are approximate**, built from 5-minute bars.
+- **Scores and grades are judgement.** The weights are set by hand. Investing's grades are relative: an A in value means cheaper than most of its industry, not cheap in absolute terms, and trailing figures can flatter a cyclical at its peak, which is what the warnings are for.
+- **GEX is a model.** It assumes dealers are long calls and short puts. Real positioning is not public, so the levels are estimates of where hedging sits, and fund option chains stand in for the futures' own options.
+- **Delayed where the data is free.** Option chains and the market-wide screen run 15 minutes behind and futures about 10. Tracked stocks trade live.
 - **Desktop first.** Built for wide screens (1280px and up) on Windows.
 
 ---
