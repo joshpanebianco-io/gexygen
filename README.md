@@ -236,7 +236,7 @@ The book can be read for 0DTE, 1DTE, one week, two weeks, one month or a custom 
 - **The regime sets the playbook.** Above the flip, in positive gamma, moves tend to revert and stall at the walls. Below it, in negative gamma, breaks tend to follow through and ranges widen.
 - **Walls are reaction zones.** A call wall overhead tends to cap a rally and a put wall to cushion a fall. A break through one can run once hedging turns with the move.
 - **The expected move frames the day:** a realistic range for targets and stops.
-- **Net Drift shows each test as it happens.** It records the session's options trading against price: calls less puts traded since the open, each contract weighted by its gamma. When price reaches a wall, it calls the test **Likely to hold** or **Likely to break** from the way price came in and the side trading heavier since it arrived. A Wall Test view zooms in on each test, and every session is stored.
+- **Net Drift shows each test as it happens.** It records the session's options trading against price: calls less puts traded since the open, each contract weighted by its gamma. When price reaches a wall, it shows which side has traded heavier since price got there and, once price has stayed out of the wall's zone for ten minutes, whether the wall held or broke. It does not forecast the outcome: replayed over five sessions, the trading at the wall did not tell a hold from a break. A Wall Test view zooms in on each test, and every session is stored.
 
 ![Net Drift: price against the call and put walls, and calls less puts traded since the open](docs/media/gex-drift.png)
 
