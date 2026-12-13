@@ -123,7 +123,7 @@ Only liquid names qualify: a price of $10 or more, a daily range of at least 1.5
 | Profitability | 30 | Return on invested capital and on equity; gross, operating and free-cash-flow margins |
 | Value | 25 | Free-cash-flow yield, P/E, EV/EBITDA, price/sales |
 | Growth | 20 | Revenue growth over one and five years; EPS growth; next year's estimated EPS |
-| Strength | 15 | Piotroski F-score, Altman Z-score, debt/equity, current ratio |
+| Strength | 15 | Piotroski F-score, Altman Z-score, debt/equity, current ratio, the year's change in the share count |
 | Momentum | 10 | The 12-month return excluding the last month; the 6-month return |
 | EPS revisions | 10 | How analysts' estimates are moving, once 60 days of estimates are on record |
 
@@ -309,6 +309,14 @@ Below them: news that reaches the contract; the Asia, London, pre-market and New
 - **A week to a year.** The chips give the same read over 1W, 1M, 3M, 6M and 1Y (5 to 252 sessions), each move against that market's usual move over a span of the same length, measured on the spans before it. Over the longer spans credit is read with its payouts, so a year of coupons does not read as selling.
 - **Context, never a vote.** Market Pulse feeds neither the market bias nor the Scanner's score. Each day's final read is kept on record, so what followed each pattern can be counted from this platform's own history rather than taken from the textbook.
 
+**Backdrop: where the market stands, not how it moved**
+
+The card has two views: Momentum, the read above, and Backdrop, which reads a state rather than a move. Five inputs are each ranked against their own last two years and weighted equally: the VIX, the VIX against VIX3M (the curve), the high-yield credit spread over Treasuries, Cboe's equity put/call ratio over five days, and how far the S&P 500 stands below its one-year high. The ranks make one score from −100, every input at its two-year worst, to +100, read in the same five words as the scale. The two views are meant to disagree: on 23 November 2026 the S&P 500 rose 4.6% and Momentum read Extreme greed +63, while Backdrop read −92, a relief rally inside a stressed market. Crypto and moving averages are left out on purpose.
+
+![Backdrop at Friday 11 December's close: Extreme fear −73, each input against its own last two years, and the last year's line](docs/media/market-pulse-backdrop.png)
+
+<p align="center"><sub><i>Click to enlarge</i></sub></p>
+
 ---
 
 ## Sectors
@@ -334,7 +342,7 @@ Below them: news that reaches the contract; the Asia, London, pre-market and New
 
 ## Dashboard
 
-**The Dashboard** puts the session on one screen: the game plan (index funds, the VIX, the market bias, sectors in focus, the day's best setups, reports and releases), breadth across every US stock of $2bn and up, the futures across the Asia, London and New York sessions, the Scanner's top setups, only the news that can move markets, [Market Pulse](#market-pulse) and sector rotation.
+**The Dashboard** puts the session on one screen: the game plan (index funds, the VIX, the stocks bias, sectors in focus, the day's best setups, reports and releases), breadth across every US stock of $2bn and up, the futures across the Asia, London and New York sessions, the Scanner's top setups, only the news that can move markets, [Market Pulse](#market-pulse) and sector rotation.
 
 - **Market bias.** Each desk carries a bias from &minus;100 to +100, built from families of evidence (intraday structure, rates and the dollar, credit, the day's data, participation and index levels), each weighted for the time of day. Missing data counts as no vote, and a Strong reading needs two families to agree. Dealer gamma, the VIX and moving averages are shown beside it but never vote.
 
@@ -357,6 +365,53 @@ An AI analyst in a side panel beside every page. It answers from the app's live 
 ## Interface
 
 Two layouts (Quiet and Luminous Glass) and 12 colour themes. A real-time price feed from the user's own Webull account, or the delayed public feeds alone. The header shows the trading session and the New York clock. The status bar shows each source's health, and a failed source takes down only the panels that depend on it.
+
+---
+
+## Mobile
+
+The same desk drawn for an iPhone and installed from the Home Screen, with a tab bar the user picks and orders.
+
+<table>
+  <tr>
+    <td align="center" width="25%"><a href="docs/media/mobile/dashboard.jpg"><img src="docs/media/mobile/dashboard.jpg" width="100%" alt="Dashboard: the game plan, the stocks bias, focus sectors and themes, best setups and the futures"></a><br><sub><b>Dashboard</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/scanner.jpg"><img src="docs/media/mobile/scanner.jpg" width="100%" alt="Stocks: the Scanner's list ranked for the hour"></a><br><sub><b>Scanner</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/charts.jpg"><img src="docs/media/mobile/charts.jpg" width="100%" alt="Stocks: Charts, the list's top six side by side"></a><br><sub><b>Charts</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/stock-chart.jpg"><img src="docs/media/mobile/stock-chart.jpg" width="100%" alt="A Scanner name: the chart with the strategy's levels and its setup"></a><br><sub><b>A Scanner name</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="docs/media/mobile/investing.jpg"><img src="docs/media/mobile/investing.jpg" width="100%" alt="Stocks: Investing, every US stock of $2bn and up ranked by its Figures and Outlook scores"></a><br><sub><b>Investing</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/investing-overview.jpg"><img src="docs/media/mobile/investing-overview.jpg" width="100%" alt="An Investing stock's Overview: its two scores and its price history"></a><br><sub><b>Overview</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/investing-outlook.jpg"><img src="docs/media/mobile/investing-outlook.jpg" width="100%" alt="An Investing stock's Outlook: a model's read of what the figures cannot show"></a><br><sub><b>Outlook</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/investing-grades.jpg"><img src="docs/media/mobile/investing-grades.jpg" width="100%" alt="An Investing stock's Grades: how its score adds up"></a><br><sub><b>Grades</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="docs/media/mobile/investing-valuation.jpg"><img src="docs/media/mobile/investing-valuation.jpg" width="100%" alt="An Investing stock's Valuation: its worth at its usual multiples"></a><br><sub><b>Valuation</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/futures.jpg"><img src="docs/media/mobile/futures.jpg" width="100%" alt="Futures: NQ's chart with its gamma levels and the bias"></a><br><sub><b>Futures</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/gex-map.jpg"><img src="docs/media/mobile/gex-map.jpg" width="100%" alt="GEX: the Strike Map, net gamma by strike with the walls and the flip"></a><br><sub><b>GEX Strike Map</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/gex-drift.jpg"><img src="docs/media/mobile/gex-drift.jpg" width="100%" alt="GEX: Net Drift, price against the walls and calls less puts traded"></a><br><sub><b>GEX Net Drift</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="docs/media/mobile/gex-tests.jpg"><img src="docs/media/mobile/gex-tests.jpg" width="100%" alt="GEX: the wall tests, each time price reached a wall and what followed"></a><br><sub><b>GEX Wall tests</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/macro-wire.jpg"><img src="docs/media/mobile/macro-wire.jpg" width="100%" alt="Macro: the Wire, the news by desk and impact"></a><br><sub><b>Wire</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/macro-calendar.jpg"><img src="docs/media/mobile/macro-calendar.jpg" width="100%" alt="Macro: the economic Calendar, by day"></a><br><sub><b>Calendar</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/macro-rates.jpg"><img src="docs/media/mobile/macro-rates.jpg" width="100%" alt="Macro: Rates, the Fed and its path"></a><br><sub><b>Rates</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="docs/media/mobile/macro-board.jpg"><img src="docs/media/mobile/macro-board.jpg" width="100%" alt="Macro: the Board, volatility, rates, indices, FX, energy and metals"></a><br><sub><b>Board</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/macro-movers.jpg"><img src="docs/media/mobile/macro-movers.jpg" width="100%" alt="Macro: Movers, who carried the Nasdaq 100 and the S&amp;P 500"></a><br><sub><b>Movers</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/macro-earnings.jpg"><img src="docs/media/mobile/macro-earnings.jpg" width="100%" alt="Macro: Earnings, the large caps reporting soon"></a><br><sub><b>Earnings</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/sectors.jpg"><img src="docs/media/mobile/sectors.jpg" width="100%" alt="Sectors: the sector funds against SPY, with their leaders"></a><br><sub><b>Sectors</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="docs/media/mobile/sector.jpg"><img src="docs/media/mobile/sector.jpg" width="100%" alt="A sector: Technology's moves and its industries"></a><br><sub><b>A sector</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/gexy.jpg"><img src="docs/media/mobile/gexy.jpg" width="100%" alt="Ask Gexy, with questions suggested for the page"></a><br><sub><b>Ask Gexy</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/more.jpg"><img src="docs/media/mobile/more.jpg" width="100%" alt="More: the pages, and which four are on the tab bar"></a><br><sub><b>More</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/settings.jpg"><img src="docs/media/mobile/settings.jpg" width="100%" alt="Settings: the colour presets and the price feed"></a><br><sub><b>Settings</b></sub></td>
+  </tr>
+</table>
+
+<p align="center"><sub><i>Click a screen to enlarge</i></sub></p>
 
 ---
 
