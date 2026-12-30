@@ -20,7 +20,7 @@
   <a href="#market-pulse">Market Pulse</a> ·
   <a href="#sectors">Sectors</a> ·
   <a href="#dashboard">Dashboard</a> ·
-  <a href="#ask-gexy">Ask Gexy</a> ·
+  <a href="#ask-gexyai">Ask Gexy.AI</a> ·
   <a href="#mobile">Mobile</a> ·
   <a href="#architecture">Architecture</a>
 </p>
@@ -42,7 +42,7 @@ It is built around four tools, one for each horizon:
 | **[Investing](#investing)** | Months&nbsp;to&nbsp;years | Grades every US stock of $2bn and up against its industry, from the company's own filings, to research long-term positions |
 | **[GEX](#gex-dealer-gamma)** | Intraday&nbsp;to&nbsp;weekly | Maps where options dealers must hedge, in futures points, to show where the index, metal and energy futures are likely to stall or accelerate |
 
-Around them sit a desk for each futures contract, the economic calendar and a graded news wire, [the Fed's likely next move and the economic cycle](#macro), [a cross-asset read of risk appetite](#market-pulse), sector rotation and an AI analyst that answers from the live data.
+Around them sit a desk for each futures contract, [the macro picture](#macro) (the news by story, a calendar of everything scheduled, the economy, and the Fed beside six other central banks), [a cross-asset read of risk appetite](#market-pulse), sector rotation and an AI analyst that answers from the live data.
 
 **Principles**
 
@@ -127,8 +127,8 @@ Shorts are the mirror image. The trend is the stock's own: price against its 200
 ### Working the list
 
 - **Each row** shows the plan (entry, stop, target), the price now, the result so far in units of the risk taken (R), the day it is on out of 20, RSI, volume and trend when it was set, the sector, and the next report, in amber when it falls inside the plan's 20 days.
-- **Filters:** All, Long, Short, New and Closed.
-- **Quick lists:** MAG 7, the S&P 500 and favourites, with every stock in them, plan or none. A stock with no plan shows the setup it is nearest, how many of the five checks it has, and the next thing it needs with the price that is at.
+- **Filters:** All, Long, Short, New and Closed, and a sector menu that narrows any list to one of the eleven.
+- **Quick lists:** MAG 7, the S&P 500, the Nasdaq 100 and favourites, with every stock in them, plan or none. A stock with no plan shows the setup it is nearest, how many of the five checks it has, and the next thing it needs with the price that is at.
 - **Macro now** sits beside the list as context: the growth-and-inflation regime, the S&P 500 against its 200-day average, the dollar, the 10-year yield, the VIX and the Fed's next decision.
 
 ![Swing: every open plan, with its entry, stop, target and result so far](docs/media/swing.png)
@@ -171,7 +171,7 @@ The rules were tested on 1,173 large US stocks from 2008 to 2026, after costs. S
 | Momentum | 10 | The 12-month return excluding the last month; the 6-month return |
 | EPS revisions | 10 | How analysts' estimates are moving, once 60 days of estimates are on record |
 
-- **Against its industry.** Each figure is a percentile within the stock's industry (its sector when the industry has fewer than ten names), so a refiner is judged against refiners, and banks, insurers and REITs on the measures that fit them.
+- **Against its industry.** Each figure is a percentile within the stock's industry (its sector when the industry has fewer than ten names), so a refiner is judged against refiners, and banks, insurers and REITs on the measures that fit them. A company in the S&P 500 is in the index's own sector for it, here and on every other page.
 - **Graded, then scored.** Each family is ranked across all stocks and given a letter, from A+ (top 5%) to F (bottom 5%). The score is the weighted average, from 0 to 100.
 - **Shown, never scored:** the dividend's grade (yield, payout, five-year growth, streak), Wall Street's consensus and price target, and the next report.
 
@@ -189,7 +189,7 @@ A second number, kept apart from the first: a language model's read of what the 
 | **Dividend** | A yield of 2.5%+, a dividend graded B or better and strength in the top half |
 | **Momentum** | Momentum in the top 15% and a score of 55+ |
 
-Alongside them: Top 25, quick lists for the MAG 7, the S&P 500 and a watchlist, size bands ($2bn, $10bn and $50bn and up) and a sector filter.
+Alongside them: Top 25, quick lists for the MAG 7, the S&P 500, the Nasdaq 100 and a watchlist, size bands ($2bn, $10bn and $50bn and up) and a sector filter.
 
 Each row says **why it ranks** (its two biggest strengths against its industry) and **what could be wrong**, read from the company's ten-year record and its filings:
 
@@ -326,46 +326,94 @@ Below them: news that reaches the contract; the Asia, London, pre-market and New
 
 ## Macro
 
-The day's news, data and rates on one tab, **Overview**, and fifteen markets read for a longer trade on another, **Swing**.
+**One place for what moves every market.** Five tabs, from what is happening today to the years behind it:
 
-- **News wire.** About 45 publisher feeds, deduplicated and graded by impact: High (a released number or a decided event), Medium (officials, policy, deals, supply) and Low.
-- **Economic calendar.** Releases by tier and region, with central bank speakers and decisions, Treasury auctions, market holidays and options expiries. High is kept for the top US releases and the major central banks' rate decisions. US and Australian releases carry the agency's own published figure.
+| Tab | Holds |
+|---|---|
+| **Overview** | Today: the news by story, what moved the indices, earnings, the next releases, the Fed and a cross-asset board |
+| **Calendar** | Everything scheduled, a month or a week at a time |
+| **Economy** | 121 series to search and draw over one another, the conditions that matter to stocks, and six economies side by side |
+| **Fed&nbsp;&&nbsp;Rates** | The Fed's likely next decision and what it does to each market, and a page for each of seven central banks |
+| **Markets** | Fifteen markets read for a longer trade, and what speculators hold in twenty-two |
+
+### Overview: today
+
+- **News wire, by story.** About 45 publisher feeds, deduplicated and graded by impact: High (a released number or a decided event), Medium (officials, policy, deals, supply) and Low. The headlines about one event are one row, with how many outlets carry it, and a click opens the rest. An event of the last five days also shows when it broke and what the S&P 500, oil, gold and the dollar have done since.
 - **Index movers.** The stocks driving the Nasdaq 100 and the S&P 500, by contribution.
-- **Earnings.** Reports from companies of $50bn and up, bellwethers and names on the Scanner.
-- **Cross-asset board.** Volatility, rates, global indices, currencies, commodities and risk appetite. The same card turns to [Market Pulse](#market-pulse), its Backdrop, **COT** (the CFTC's positioning reports: what speculators, commercials and small traders hold in seventeen markets, each on its own three-year range) and **Liquidity** (the Fed's assets less the Treasury's cash and the overnight reverse repo: how much of the Fed's money is out in the system).
+- **Earnings.** Reports from companies of $50bn and up, bellwethers and names on the Scanner. A second view reads the S&P 500 as one company: its price against the next year's earnings, ranked against every month since 1990; what those earnings pay over a 10-year Treasury; and how each season is going. A third shows which sectors the growth comes from.
+- **Economic calendar.** The next two weeks by tier and region. US and Australian releases carry the agency's own published figure. CPI and PCE carry the Cleveland Fed's estimate until they print, and each Treasury auction says how well it was bid against its last six.
+- **Rates & Fed Policy.** The Fed's target range, its next decision, the path priced from fed funds futures and live Treasury yields, with the RBA and the other central banks on its other sides.
+- **Cross-asset board.** Volatility, rates, global indices, currencies, commodities and risk appetite. The same card turns to [Market Pulse](#market-pulse) and its Backdrop.
 
-![Macro's Overview: the news wire, the calendar, Rates & Fed Policy and the cross-asset board](docs/media/macro.png)
+![Macro's Overview: the news wire by story, index movers, the S&P 500's own earnings, the calendar, Rates & Fed Policy and the cross-asset board](docs/media/macro.png)
 
 <p align="center"><sub><i>Click to enlarge</i></sub></p>
 
-### Rates & Fed Policy
+### Calendar: everything scheduled
 
-| View | Shows |
-|---|---|
-| **Rates** | Live Treasury yields with their one-day, one-week and one-month moves; the target range; the next FOMC decision, with its blackout period and whether new projections are due; the path priced from fed funds futures, against the Fed's own dot plot; the 2s10s curve and the real 10-year yield |
-| **Outlook** | The Fed's likely next decision with the futures' odds, checked by CME's published method and set beside Kalshi's market and the Atlanta Fed's tracker. Under it the data behind it: inflation and jobs, each scored from dovish to hawkish |
-| **Impact** | What each outcome would mean for fourteen markets, sized by how much of it is not yet priced, with each market's measured sensitivity to the 2-year yield |
-| **Cycle** | Where the US economy stands on the OECD's leading index (expansion, downturn, slowdown or recovery), with eighteen indicators against their normal and four recession signals |
-| **Australia,&nbsp;All** | The RBA's rate, decisions and curve; and the Fed, ECB, Bank of England, Bank of Japan and RBA side by side, with what is priced six months out and five countries' 2 and 10-year yields |
+A month or a week on one page, any month to the end of 2027, with the chosen day opened in full beside it.
+
+- **What it holds:** economic releases with what was forecast and what came out; central bank decisions, minutes and the Fed's speakers; Treasury auctions and how each was bid; reports from companies of $50bn and up; market holidays and early closes; options expiries, from the monthly to triple witching and the VIX's own; index rebalances; and the futures' rolls.
+- **Filters:** by impact, region and sort of event. High is kept for the top US releases and the major central banks' rate decisions. *Mine* keeps what reaches the Nasdaq, S&P 500 and gold futures.
+- **How far it reaches:** releases are listed in full about a month ahead. Past that it shows the main US reports, on the days the agencies have set for the year, and each central bank's meetings.
+
+![Macro's Calendar: January 2027, with the releases, central bank decisions, company reports, holidays and expiries, and the day of the Fed's decision opened beside it](docs/media/macro-calendar.png)
+
+<p align="center"><sub><i>Click to enlarge</i></sub></p>
+
+### Economy: any series over any other
+
+Yields and spreads, inflation, jobs, business surveys, money and credit, the large economies abroad, the markets themselves, or any stock: up to four lines on one chart or stacked, each drawn as its level or its change, turned upside down, or moved on by months to see whether one leads another. Beside the chart:
+
+- **Macro Factors.** Four lists, with 38 comparisons behind them, each marked with what it has done: led, moved together or opposite, not held steady, or no link.
+  - *The Seven:* seven conditions for stocks, each a yes or a no.
+  - *Also Watch:* jobs, financial conditions, profits, valuations, the consumer, the dollar, oil and geopolitical risk. They are not counted, because none told the S&P 500's good months from its bad beyond luck.
+  - *Cycle:* where the US economy stands on the OECD's leading index (expansion, downturn, slowdown or recovery), with eighteen indicators against their normal and four recession signals.
+  - *World:* the US, China, the eurozone, Japan, the UK and Australia in one table: growth, inflation against each one's goal, unemployment and the leading index.
+- **Asset Rotation.** How often stocks, gold and Treasuries rose after each mix of growth and inflation since 1976, against how often they rise anyway. It finds no reliable switch between them, and says so.
+
+![Macro's Economy tab: series drawn over one another, with Macro Factors and Asset Rotation beside them](docs/media/macro-charts.png)
+
+<p align="center"><sub><i>Click to enlarge</i></sub></p>
 
 <table>
   <tr>
-    <td align="center" width="50%"><a href="docs/media/rates-outlook.png"><img src="docs/media/rates-outlook.png" width="100%" alt="Outlook: the Fed's likely next decision with its odds, and inflation and jobs scored from dovish to hawkish"></a><br><sub><b>Outlook</b> · <i>click to enlarge</i></sub></td>
-    <td align="center" width="50%"><a href="docs/media/rates-impact.png"><img src="docs/media/rates-impact.png" width="100%" alt="Impact: what a hike or a hold would mean for fourteen markets, sized by how much of it is not yet priced"></a><br><sub><b>Impact</b> · <i>click to enlarge</i></sub></td>
+    <td align="center" width="50%"><a href="docs/media/macro-world.png"><img src="docs/media/macro-world.png" width="100%" alt="The World list: growth, inflation, unemployment and the leading index for the US, China, the eurozone, Japan, the UK and Australia"></a><br><sub><b>World</b> · <i>click to enlarge</i></sub></td>
+    <td align="center" width="50%"><a href="docs/media/macro-cycle.png"><img src="docs/media/macro-cycle.png" width="100%" alt="The Cycle list: where the US economy stands on the OECD's leading index, with each indicator against its normal"></a><br><sub><b>Cycle</b> · <i>click to enlarge</i></sub></td>
+  </tr>
+</table>
+
+### Fed & Rates: the next decision, and what it moves
+
+| Card | Shows |
+|---|---|
+| **Rates & Fed Policy** | Live Treasury yields with their one-day, one-week and one-month moves; the target range; the next FOMC decision, with its blackout period and whether new projections are due; the path priced from fed funds futures, against the Fed's own dot plot; the 2s10s curve and the real 10-year yield |
+| **Fed Outlook** | The Fed's likely next decision with the futures' odds, checked by CME's published method and set beside Kalshi's market and the Atlanta Fed's tracker. Under it the data behind it: inflation and jobs, each scored from dovish to hawkish |
+| **Fed Decision Impact** | What each outcome of the next decision would mean for fourteen markets, sized by how much of it is not yet priced, with each market's measured sensitivity to the 2-year yield |
+| **Central Banks** | The Fed, the ECB, the Bank of England, the Bank of Japan, the People's Bank of China, the Bank of Canada and the RBA side by side: the rate, the last move, the next decision and what is priced six months out, with seven countries' 2 and 10-year yields. Each also has a page of its own |
+| **Liquidity** | The Fed's assets less the Treasury's cash and the overnight reverse repo: how much of the Fed's money is out in the system. And the Fed, the ECB and the Bank of Japan added together in dollars |
+| **CPI, Jobs & PCE Impact** | How far each of the fourteen usually moves in the hour CPI, the jobs report, PCE or a decision comes out, against the same hour on an ordinary day |
+
+![Macro's Fed & Rates tab: rates and the Fed path, the likely next decision, what it does to each market, seven central banks, liquidity and the report hours](docs/media/macro-fed.png)
+
+<p align="center"><sub><i>Click to enlarge</i></sub></p>
+
+**A page for each central bank**, in one design: what it last decided and how its members voted, what those outvoted had wanted, the rate economists had forecast, what its currency did as the decision came out, when it decides next, and inflation against its goal. What a bank does not publish is said: the ECB, the People's Bank of China and the Bank of Canada give no vote.
+
+<table>
+  <tr>
+    <td align="center" width="50%"><a href="docs/media/macro-bank-us.png"><img src="docs/media/macro-bank-us.png" width="100%" alt="The Federal Reserve's page: its decisions, votes and dissents, and its own projections"></a><br><sub><b>Federal Reserve</b> · <i>click to enlarge</i></sub></td>
+    <td align="center" width="50%"><a href="docs/media/macro-bank-uk.png"><img src="docs/media/macro-bank-uk.png" width="100%" alt="The Bank of England's page: its decisions, votes and dissents, and gilt yields"></a><br><sub><b>Bank of England</b> · <i>click to enlarge</i></sub></td>
   </tr>
   <tr>
-    <td align="center" width="50%"><a href="docs/media/rates-cycle.png"><img src="docs/media/rates-cycle.png" width="100%" alt="Cycle: the US economy on the OECD's leading index, with eighteen indicators against their normal"></a><br><sub><b>Cycle</b> · <i>click to enlarge</i></sub></td>
-    <td align="center" width="50%"><a href="docs/media/rates-world.png"><img src="docs/media/rates-world.png" width="100%" alt="All: the Fed, ECB, Bank of England, Bank of Japan and RBA side by side, with five countries' bond yields"></a><br><sub><b>All</b> · <i>click to enlarge</i></sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><a href="docs/media/macro-cot.png"><img src="docs/media/macro-cot.png" width="100%" alt="COT: what speculators, commercials and small traders hold in seventeen futures markets, on a three-year range"></a><br><sub><b>COT</b> · <i>click to enlarge</i></sub></td>
-    <td align="center" width="50%"><a href="docs/media/macro-liquidity.png"><img src="docs/media/macro-liquidity.png" width="100%" alt="Liquidity: the Fed's assets less the Treasury's cash and the reverse repo, week by week"></a><br><sub><b>Liquidity</b> · <i>click to enlarge</i></sub></td>
+    <td align="center" width="50%"><a href="docs/media/macro-bank-jp.png"><img src="docs/media/macro-bank-jp.png" width="100%" alt="The Bank of Japan's page: its decisions, votes and dissents, and Japanese yields"></a><br><sub><b>Bank of Japan</b> · <i>click to enlarge</i></sub></td>
+    <td align="center" width="50%"><a href="docs/media/macro-bank-cn.png"><img src="docs/media/macro-bank-cn.png" width="100%" alt="The People's Bank of China's page: its policy and lending rates, and Chinese yields"></a><br><sub><b>People's Bank of China</b> · <i>click to enlarge</i></sub></td>
   </tr>
 </table>
 
 All of it is context. No bias, score or signal reads it.
 
-### Swing: fifteen markets, top down
+### Markets: fifteen of them, top down
 
 The stock indices, metals, crude, the 10-year note, the dollar and its main pairs, and bitcoin, each read in the same order:
 
@@ -375,7 +423,13 @@ The stock indices, metals, crude, the 10-year note, the dollar and its main pair
 
 The page says where this stops: tested month by month from 2005, neither the regime nor the season picked a direction. They are the setting for a trade, not the reason for one.
 
-![Macro's Swing table: fifteen markets against the regime, the season, the speculators, the trend and the bands](docs/media/macro-swing.png)
+![Macro's Markets table: fifteen markets against the regime, the season, the speculators, the trend and the bands](docs/media/macro-swing.png)
+
+<p align="center"><sub><i>Click to enlarge</i></sub></p>
+
+A second view, **COT**, is the CFTC's positioning reports: what speculators, commercials and small traders hold in twenty-two markets, each on its own three-year range.
+
+![Macro's COT view: what speculators, commercials and small traders hold in twenty-two futures markets, on a three-year range](docs/media/macro-cot.png)
 
 <p align="center"><sub><i>Click to enlarge</i></sub></p>
 
@@ -453,13 +507,19 @@ The card has two views: Momentum, the read above, and Backdrop, which reads a st
 
 ---
 
-## Ask Gexy
+## Ask Gexy.AI
 
-An AI analyst in a side panel beside every page. It answers from the app's live data rather than from memory: a digest of the page in view, plus 14 tools over the Scanner, Investing, bars, levels, the wire, the calendar, earnings and 47 named panels. Every figure in an answer is checked against the data it was given, and any that does not match is flagged. It runs on Claude Haiku unless another model is picked (Claude Sonnet, Claude Opus or NVIDIA's Nemotron), and suggests questions for each page.
+An AI analyst on every page, in a side panel or in a window of its own. It answers from the app's live data rather than from memory: a digest of the page in view, plus 14 tools over the Scanner, Investing, bars, levels, the wire, the calendar, earnings and 52 named panels. Every figure in an answer is checked against the data it was given, and any that does not match is flagged. It runs on Claude Haiku unless another model is picked (Claude Sonnet, Claude Opus or NVIDIA's Nemotron), and suggests questions for each page.
 
 With web search switched on, a model can look up what the platform does not hold, and the sites it read are listed under the answer. Prices, levels and scores still come from the platform's own data.
 
-![Ask Gexy over Investing: the growth NVIDIA's price implies, with the case on both sides](docs/media/ask.png)
+![Gexy.AI over Investing: the growth NVIDIA's price implies, with the case on both sides](docs/media/ask.png)
+
+<p align="center"><sub><i>Click to enlarge</i></sub></p>
+
+**In a window.** *Pop Out* lifts the chat off the side of the page into a square in the middle of the screen, to move and resize. It is solid while it is in use and see-through when it is not, by as much as the reader sets, so the page under it can still be read.
+
+![Gexy.AI's window over the Fed & Rates page, with questions suggested for it](docs/media/ask-window.png)
 
 <p align="center"><sub><i>Click to enlarge</i></sub></p>
 
@@ -469,7 +529,7 @@ With web search switched on, a model can look up what the platform does not hold
 
 One design in 12 colour themes. A real-time price feed from the owner's own Webull account, or the delayed public feeds alone. The header shows the trading session, the New York clock and the day's alerts. The status bar shows each source's health, and a failed source takes down only the panels that depend on it.
 
-**Accounts.** People sign in with an email the owner has approved. Each account keeps its own favourites, watchlist, notes, portfolio and settings. An admin page, the owner's alone, sets who can sign in and which AI models each person can use.
+**Accounts.** People sign in with an email the owner has approved, and sign out from the status bar. Each account keeps its own favourites, watchlist, notes, portfolio and settings. An admin page, the owner's alone, sets who can sign in and which AI models each person can use.
 
 ---
 
@@ -500,23 +560,29 @@ The same desk drawn for an iPhone and added to its Home Screen, with a tab bar t
     <td align="center" width="25%"><a href="docs/media/mobile/gex-map.jpg"><img src="docs/media/mobile/gex-map.jpg" width="100%" alt="GEX: the Strike Map, net gamma by strike with the walls and the flip"></a><br><sub><b>GEX Strike Map</b></sub></td>
     <td align="center" width="25%"><a href="docs/media/mobile/gex-drift.jpg"><img src="docs/media/mobile/gex-drift.jpg" width="100%" alt="GEX: Net Drift, price against the walls and calls less puts traded"></a><br><sub><b>GEX Net Drift</b></sub></td>
     <td align="center" width="25%"><a href="docs/media/mobile/gex-tests.jpg"><img src="docs/media/mobile/gex-tests.jpg" width="100%" alt="GEX: the wall tests, each time price reached a wall and what followed"></a><br><sub><b>GEX Wall tests</b></sub></td>
-    <td align="center" width="25%"><a href="docs/media/mobile/macro-wire.jpg"><img src="docs/media/mobile/macro-wire.jpg" width="100%" alt="Macro: the Wire, the news by desk and impact"></a><br><sub><b>Wire</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/macro-wire.jpg"><img src="docs/media/mobile/macro-wire.jpg" width="100%" alt="Macro: the Wire, the news by story, desk and impact"></a><br><sub><b>Wire</b></sub></td>
   </tr>
   <tr>
-    <td align="center" width="25%"><a href="docs/media/mobile/macro-calendar.jpg"><img src="docs/media/mobile/macro-calendar.jpg" width="100%" alt="Macro: the economic Calendar, by day"></a><br><sub><b>Calendar</b></sub></td>
-    <td align="center" width="25%"><a href="docs/media/mobile/macro-rates.jpg"><img src="docs/media/mobile/macro-rates.jpg" width="100%" alt="Macro: Rates, the Fed and its path"></a><br><sub><b>Rates</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/macro-calendar.jpg"><img src="docs/media/mobile/macro-calendar.jpg" width="100%" alt="Macro: the Calendar, day by day"></a><br><sub><b>Calendar</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/macro-month.jpg"><img src="docs/media/mobile/macro-month.jpg" width="100%" alt="Macro: the Calendar, a month at a time"></a><br><sub><b>Calendar, a month</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/macro-rates.jpg"><img src="docs/media/mobile/macro-rates.jpg" width="100%" alt="Macro: Fed & Rates, the Fed and its path"></a><br><sub><b>Fed & Rates</b></sub></td>
     <td align="center" width="25%"><a href="docs/media/mobile/macro-outlook.jpg"><img src="docs/media/mobile/macro-outlook.jpg" width="100%" alt="Macro: the Fed's likely next decision, its odds and the data behind it"></a><br><sub><b>Fed outlook</b></sub></td>
-    <td align="center" width="25%"><a href="docs/media/mobile/macro-board.jpg"><img src="docs/media/mobile/macro-board.jpg" width="100%" alt="Macro: the Board, volatility, rates, indices, FX, energy and metals"></a><br><sub><b>Board</b></sub></td>
   </tr>
   <tr>
-    <td align="center" width="25%"><a href="docs/media/mobile/macro-swing.jpg"><img src="docs/media/mobile/macro-swing.jpg" width="100%" alt="Macro: Swing, fifteen markets read from the economy down to the chart"></a><br><sub><b>Macro Swing</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/macro-bank.jpg"><img src="docs/media/mobile/macro-bank.jpg" width="100%" alt="Macro: the central banks side by side, with a page for each"></a><br><sub><b>Central banks</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/macro-board.jpg"><img src="docs/media/mobile/macro-board.jpg" width="100%" alt="Macro: the Board, volatility, rates, indices, FX, energy and metals"></a><br><sub><b>Board</b></sub></td>
     <td align="center" width="25%"><a href="docs/media/mobile/macro-movers.jpg"><img src="docs/media/mobile/macro-movers.jpg" width="100%" alt="Macro: Movers, who carried the Nasdaq 100 and the S&amp;P 500"></a><br><sub><b>Movers</b></sub></td>
     <td align="center" width="25%"><a href="docs/media/mobile/macro-earnings.jpg"><img src="docs/media/mobile/macro-earnings.jpg" width="100%" alt="Macro: Earnings, the large caps reporting soon"></a><br><sub><b>Earnings</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="docs/media/mobile/macro-spx.jpg"><img src="docs/media/mobile/macro-spx.jpg" width="100%" alt="Macro: the S&amp;P 500 as one company, what its earnings cost and how the season is going"></a><br><sub><b>S&amp;P 500 earnings</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/macro-world.jpg"><img src="docs/media/mobile/macro-world.jpg" width="100%" alt="Macro: Economy, the six large economies in one table"></a><br><sub><b>Six economies</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/macro-swing.jpg"><img src="docs/media/mobile/macro-swing.jpg" width="100%" alt="Macro: Markets, fifteen of them read from the economy down to the chart"></a><br><sub><b>Markets</b></sub></td>
     <td align="center" width="25%"><a href="docs/media/mobile/sectors.jpg"><img src="docs/media/mobile/sectors.jpg" width="100%" alt="Sectors: the sector funds against SPY, with their leaders"></a><br><sub><b>Sectors</b></sub></td>
   </tr>
   <tr>
     <td align="center" width="25%"><a href="docs/media/mobile/sector.jpg"><img src="docs/media/mobile/sector.jpg" width="100%" alt="A sector: Technology's moves and its industries"></a><br><sub><b>A sector</b></sub></td>
-    <td align="center" width="25%"><a href="docs/media/mobile/gexy.jpg"><img src="docs/media/mobile/gexy.jpg" width="100%" alt="Ask Gexy, with questions suggested for the page"></a><br><sub><b>Ask Gexy</b></sub></td>
+    <td align="center" width="25%"><a href="docs/media/mobile/gexy.jpg"><img src="docs/media/mobile/gexy.jpg" width="100%" alt="Ask Gexy.AI, with questions suggested for the page"></a><br><sub><b>Ask Gexy.AI</b></sub></td>
     <td align="center" width="25%"><a href="docs/media/mobile/more.jpg"><img src="docs/media/mobile/more.jpg" width="100%" alt="More: the pages, and which four are on the tab bar"></a><br><sub><b>More</b></sub></td>
     <td align="center" width="25%"><a href="docs/media/mobile/settings.jpg"><img src="docs/media/mobile/settings.jpg" width="100%" alt="Settings: the colour presets and the price feed"></a><br><sub><b>Settings</b></sub></td>
   </tr>
@@ -533,7 +599,7 @@ flowchart LR
     subgraph Sources
         O["Option chains"]
         M["Market data<br/>quotes · bars · trades · screener"]
-        G["Official sources<br/>SEC · FINRA · CFTC · Treasury · Fed<br/>BLS · BEA · Census · EIA<br/>OECD · ECB · BoE · BoJ · RBA"]
+        G["Official sources<br/>SEC · FINRA · CFTC · Treasury · Fed<br/>BLS · BEA · Census · EIA · OECD · Eurostat<br/>ECB · BoE · BoJ · PBoC · BoC · RBA"]
         N["News<br/>~45 publisher feeds"]
     end
     O --> Y["Gamma service<br/>chains → gamma → levels"]
@@ -553,7 +619,7 @@ flowchart LR
 | **Web app** | The desktop and phone pages, charts and alerts; signs people in; polls the engine, faster during the session | Next.js 15, React 19, TypeScript (strict), Tailwind CSS 4, Lightweight Charts 5 |
 | **Collector&nbsp;and&nbsp;engine** | Polls each source on its own schedule into one in-memory snapshot, so no page waits on a fetch; computes levels, signals, scores, grades and bias, and logs every signal with its outcome | Python 3.11, FastAPI |
 | **Gamma&nbsp;service** | Reads the option chains, re-prices gamma, builds the strike book and its levels, and records each session | Python 3.11, FastAPI, Postgres (Supabase) |
-| **Language&nbsp;model** | Ask Gexy, Investing's Outlook, and reading major stories for their size and direction | OpenRouter |
+| **Language&nbsp;model** | Ask Gexy.AI, Investing's Outlook, and reading major stories for their size and direction | OpenRouter |
 
 ### Data
 
@@ -567,16 +633,19 @@ flowchart LR
 | Option chains | Listed option chains | 15 minutes delayed |
 | Futures | Futures quotes and bars | About 10 minutes delayed |
 | Economic releases | Bureau of Labor Statistics, Census Bureau, Bureau of Economic Analysis, Energy Information Administration, Australian Bureau of Statistics | As published |
-| Rates and policy | U.S. Treasury, Federal Reserve, Federal Reserve Banks of New York, Atlanta and St. Louis | As published, with live yields in the session |
-| Other central banks | European Central Bank, Bank of England, Bank of Japan, Reserve Bank of Australia | As published |
+| Rates and policy | U.S. Treasury (yields and auctions), Federal Reserve, Federal Reserve Banks of New York, Atlanta, Cleveland and St. Louis | As published, with live yields in the session |
+| Other central banks | European Central Bank, Bank of England, Bank of Japan, People's Bank of China, Bank of Canada, Reserve Bank of Australia | As published |
 | Futures positioning | CFTC Commitments of Traders | Twice a week |
-| Economic cycle | OECD composite leading indicators | Monthly |
+| Economic cycle and other economies | OECD, Eurostat | Monthly and quarterly |
+| Geopolitical risk | Caldara and Iacoviello's Geopolitical Risk Index | Daily |
 | News | About 45 publisher feeds | As published |
 | Index weights and fund members | The fund issuers' published holdings | Daily |
 
+Each session is also archived: the lists with every score, one-minute bars, the gamma book, the headlines and analysts' forecasts for the S&P 500's companies, so a rule can be tested on what was known at the time.
+
 ### Quality
 
-3,899 Python tests and 547 TypeScript tests, with strict TypeScript, ESLint and Ruff. Many are pinned to real cases the app once got wrong: a session boundary, a market holiday, a feed's quirk, a stock split, a contract roll. Long and short rules are tested as mirror images of each other, and a clock check flags any card showing the wrong moment.
+4,581 Python tests and 686 TypeScript tests, with strict TypeScript, ESLint and Ruff. Many are pinned to real cases the app once got wrong: a session boundary, a market holiday, a feed's quirk, a stock split, a contract roll. Long and short rules are tested as mirror images of each other, and a clock check flags any card showing the wrong moment.
 
 ---
 
